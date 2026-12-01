@@ -1,3 +1,6 @@
+import Tabs from "@components/Tabs/Tabs.astro";
+import TabItem from "@components/Tabs/TabItem.astro";
+
 ---
 title: perform
 description: Императивные ветвления и выбор целевых юнитов в синхронном действии
@@ -135,3 +138,171 @@ perform({
 используя `action` вместо `fn`. Поле `update`, редьюсеры в колбэках сторов,
 возвращаемые колбэками значения, отдельный аргумент clock и аналог `createAsyncAction`
 не поддерживаются.
+
+## Примеры
+
+<Tabs>
+  <TabItem label="Обработка статусов">
+    Много статусов - одно место их решения<br/>
+    <br/>
+    Общая часть:
+    ```ts
+    import { createEvent, createStore } from "effector";
+
+    type StatusResponse =
+      | { status: "success"; data: { id: 5 } }
+      | { status: "error"; reason: "Service now available" }
+      | { status: string; };
+
+    const queryFinished = createEvent<StatusResponse>();
+
+    const $id = createStore<number | null>(null);
+    const $error = createStore<string>("");
+    ```
+    <br/>
+    `perform`:
+    ```ts
+    import { perform } from "effector";
+
+    perform({
+      clock: queryFinished,
+      target: { $id, $error },
+      action: (target, payload) => {
+        if (payload.status === "success")
+          target.$id(paylod.data.id);
+        else if (payload.status === "error")
+          target.$error(payload.reason);
+        else
+          target.$error("Unknown operation status");
+      },
+    });
+    ```
+    <br/>
+    `splitMap`:
+    ```ts
+    import { sample } from "effector";
+    import { splitMap } from "patronum";
+
+    const receivedStatus = splitMap({
+      source: queryFinished,
+      cases: {
+        success: (payload) => {
+          if (payload.status === "success") return payload;
+        },
+        error: (payload) => {
+          if (payload.status === "error") return payload;
+        },
+      },
+    });
+
+    sample({
+      clock: receivedStatus.success,
+      fn: ({ data: { id } }) => id,
+      target: $id,
+    });
+    sample({
+      clock: receivedStatus.error,
+      fn: ({ reason }) => reason,
+      target: $error,
+    });
+    sample({
+      clock: receivedStatus.__,
+      fn: () => "Unknown operation status",
+      target: $error,
+    });
+    ```
+    <br/>
+    `sample`:
+    ```ts
+    import { sample } from "effector";
+
+    const receivedSuccess = sample({
+      clock: queryFinished,
+      filter: (payload) => payload.status === "success",
+    });
+    const receivedError = sample({
+      clock: queryFinished,
+      filter: (payload) => payload.status === "error",
+    });
+    const receivedUnknown = sample({
+      clock: queryFinished,
+      filter: (payload) =>
+        payload.status !== "success"
+        && payload.status !== "error",
+    });
+
+    sample({
+      clock: receivedSuccess,
+      fn: ({ data: { id } }) => id,
+      target: $id,
+    });
+    sample({
+      clock: receivedError,
+      fn: ({ reason }) => reason,
+      target: $error,
+    });
+    sample({
+      clock: receivedUnknown,
+      fn: () => "Unknown operation status",
+      target: $error,
+    });
+    ```
+  </TabItem>
+  <TabItem label="Несколько ивентов">
+    ```ts
+    import { attach, createEvent, createStore, perform } from "effector";
+
+    type Obj = { id: string };
+    type Reflection = { id: string; room: string; camera: string };
+
+    const objectCreated = createEvent<{ id: string }>();
+    const addQueue = createEvent<Obj | Reflection>();
+
+    const $room = createStore<string | null>(null);
+    const $camera = createStore<string | null>(null);
+
+    perform({
+      clock: objectCreated,
+      target: {
+        addObject: addQueue,
+        addReflection: addQueue.prepend(
+          (reflection: Reflection) => relection
+        ),
+      },
+      source: { $room, $camera },
+      action: (target, { room, camera }, { id }) => {
+        target.addObject({ id });
+        if (room && camera)
+          target.addReflection({ id, room, camera });
+      },
+    });
+    ```
+  </TabItem>
+  <TabItem label="EventCallable">
+    ```ts
+    import { createEvent, createStore, perform, sample } from "effector";
+
+    const removeCurrentEntity = createEvent();
+    const removeFx = createEffect<string>();
+
+    const $currentId = createStore<string | null>(null);
+    const $removeQueueList = createStore<string>([]);
+
+    sample({
+      clock: removeCurrentEntity,
+      source: $currentId,
+      filter: Boolean,
+      target: [
+        $currentId.reinit,
+        perform({
+          target: { $removeQueueList, removeFx },
+          action: (target, { list }, id: string) => {
+            target.$removeQueueList((state) => [...state, id]);
+            target.removeFx(id);
+          },
+        }),
+      ],
+    });
+    ```
+  </TabItem>
+</Tabs>
