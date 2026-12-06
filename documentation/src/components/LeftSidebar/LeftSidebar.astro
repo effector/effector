@@ -147,7 +147,7 @@ const languageLinks = createChangeLangLinks({ slug });
     <div class="sidebar-footer">
       <div class="footer-group">
         <DropDownMenu links={DOCS_VERSIONS}>v23.x</DropDownMenu>
-        <DropDownMenu links={languageLinks}>
+        <DropDownMenu links={languageLinks} class="language-menu">
           <IconLanguage />
         </DropDownMenu>
       </div>
@@ -563,5 +563,10 @@ const languageLinks = createChangeLangLinks({ slug });
 
   .sidebar-footer :global(.menu-button) {
     padding: 0.125rem 0.375rem;
+  }
+
+  .sidebar-footer :global(.menu.language-menu .flyout) {
+    right: auto;
+    left: 0;
   }
 </style>
