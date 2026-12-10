@@ -37,6 +37,8 @@ sample({
 });
 ```
 
+> Each successful effect invocation emits `.doneData` when it completes. If several calls overlap, this example updates `$user` in completion order: an older call can finish last and overwrite a newer result. For a latest-result-wins UI, track the current invocation and filter completions before updating the store. The `.done` event includes both `params` and `result`; a unique request ID in the params can distinguish repeated requests for the same user. Apply the same ownership check to failures. The `.pending` store indicates whether any invocation is running; it does not choose which result is current.
+
 But why do we need [effects](/en/api/effector/Effect) at all? In effector most helpers such as [`store.on`](/en/api/effector/Store#methods-on-trigger-reducer), [`sample.fn`](/en/api/effector/sample#fn-argument), and so on are [pure](/en/explanation/glossary#purity) — they work only with the arguments they receive. These functions **must not** be asynchronous or contain side effects because that would break predictability and reactivity.
 
 ## Advantages of effects (#main-effect-states)
