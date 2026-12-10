@@ -1,0 +1,77 @@
+name: 'Bug report'
+about: 'You want to report a reproducible bug or regression in effector.'
+labels: ['needs triage']
+title: '[Bug]: '
+type: bug
+
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Pre-flight checklist
+      description: Please verify before opening a new issue.
+      options:
+        - label: I have searched existing issues and discussions to confirm this is not a duplicate
+          required: true
+        - label: I have checked the latest Effector release to see if the issue is already resolved
+          required: true
+
+  - type: dropdown
+    id: package
+    attributes:
+      label: Affected package
+      description: Select the primary package or integration where the bug occurs.
+      options:
+        - effector (core)
+        - effector-react
+        - effector-vue
+        - effector-solid
+        - effector/babel-plugin
+        - @effector/swc-plugin
+        - "@effector/next" / Next.js integration
+        - forest
+        - TypeScript definitions (typings)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: Describe clearly what happened and what you expected to happen instead.
+      placeholder: Expected `sample` to trigger after..., but...
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction or link
+      description: Share a link to a playground (e.g. share.effector.dev), CodeSandbox, repository, or a minimal self-contained snippet.
+      render: ts
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the exact sequence of actions or events that triggers the bug.
+      placeholder: |
+        1. Create store/event/effect with...
+        2. Call event with...
+        3. Observe...
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: Include Effector version, framework/runtime version(Node, Bun, Deno), typescript, bundler/compiler (SWC, Babel, Vite, RSbuild), and `fork` / SSR usage if relevant.
+      render: bash
+      placeholder: |
+        - effector:
+        - TypeScript:
+        - Framework / Runtime:
+        - Bundler / Compiler:
+        - Using `fork` / SSR: yes / no
