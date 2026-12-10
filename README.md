@@ -466,7 +466,7 @@ Your support allows us to improve the developer experience 🧡.
 </tr>
 <tr>
     <td align="center" style="word-wrap: break-word; width: 150.0; height: 150.0">
-        <a href=https://github.com/mindyourlifeguide>
+        <a href=https://github.com/bohdan-petrov>
             <img src=https://avatars.githubusercontent.com/u/35348648?v=4 width="100;"  alt=Bohdan Petrov/>
             <br />
             <sub style="font-size:14px"><b>Bohdan Petrov</b></sub>
