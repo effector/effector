@@ -27,7 +27,7 @@ body:
         - effector-vue
         - effector-solid
         - effector/babel-plugin
-        - @effector/swc-plugin
+        - "@effector/swc-plugin"
         - "@effector/next" / Next.js integration
         - forest
         - TypeScript definitions (typings)
