@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: You want to report a reproducible bug or regression in effector.
+description: You want to report a reproducible bug or regression in effector.
 labels:
   - needs triage
 title: "[Bug]: "
