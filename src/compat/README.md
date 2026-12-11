@@ -16,3 +16,8 @@ These tests expects `.env` file with variables `BROWSERSTACK_USERNAME` and `BROW
 BROWSERSTACK_USERNAME=username
 BROWSERSTACK_ACCESS_KEY=key
 ```
+
+## Performance checks
+
+Real-device performance budgets live in [`src/perf`](../perf/README.md) and run
+with `yarn browserstack:perf` using the same BrowserStack test runner.

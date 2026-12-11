@@ -53,6 +53,43 @@ const createDefaultConfig = () => ({
   // roots: ['<rootDir>/src/'],
 })
 
+// real devices for performance budgets; every capabilitiesTag also needs an
+// entry in PERF_BUDGETS (src/perf/perfConfig.ts)
+const perfDevices = [
+  {
+    name: 'iPhone 14',
+    effectorBuild: 'cjs',
+    needPolyfill: false,
+    capabilitiesTag: 'ios',
+    capabilities: {
+      'bstack:options': {
+        osVersion: '16',
+        deviceName: 'iPhone 14',
+        realMobile: 'true',
+        projectName: 'effector-perf',
+        buildName: 'iPhone 14',
+        deviceOrientation: 'portrait',
+      },
+    },
+  },
+  {
+    name: 'Samsung Galaxy S23',
+    effectorBuild: 'cjs',
+    needPolyfill: false,
+    capabilitiesTag: 'android',
+    capabilities: {
+      'bstack:options': {
+        osVersion: '13.0',
+        deviceName: 'Samsung Galaxy S23',
+        realMobile: 'true',
+        projectName: 'effector-perf',
+        buildName: 'Samsung Galaxy S23',
+        deviceOrientation: 'portrait',
+      },
+    },
+  },
+]
+
 const compatBrowsers = [
   {
     name: 'IE 11',
@@ -179,6 +216,7 @@ module.exports = {
       },
     ],
     COMPAT: [createCompatProjects(compatBrowsers)],
+    PERF: [createPerfProjects(perfDevices)],
     OLD_REACT: [
       {
         react17: {
@@ -243,6 +281,11 @@ module.exports = {
           testMatch: [`<rootDir>/src/forest/**/*.test.ts`],
           transform,
           testTimeout: 60e3,
+        },
+        perfUtils: {
+          testEnvironment: 'node',
+          testMatch: [`<rootDir>/src/perf/__tests__/**/*.test.ts`],
+          transform,
         },
       },
       !boolean(process.env.NO_TYPE_TESTS) && {
@@ -322,6 +365,40 @@ function createCompatProjects(browsers) {
       testMatch: ['<rootDir>/src/compat/**/*.test.ts'],
       transform,
       testTimeout: 120e3,
+      runner: './tools/remoteDeviceTestRunner/browserstackTestRunner.js',
+      globals: {
+        needForest: false,
+        effectorBuild,
+        needPolyfill,
+        capabilitiesTag,
+        capabilities,
+        noAsyncAwait,
+      },
+    }
+  }
+  return projects
+}
+
+function createPerfProjects(devices) {
+  const projects = {}
+  for (const {
+    name,
+    effectorBuild,
+    needPolyfill,
+    capabilitiesTag,
+    capabilities,
+    noAsyncAwait = false,
+  } of devices) {
+    projects[`perf/${name}`] = {
+      automock: false,
+      testEnvironment: 'node',
+      testMatch: ['<rootDir>/src/perf/**/*.test.ts'],
+      testPathIgnorePatterns: [
+        ...watchPathIgnorePatterns,
+        '<rootDir>/src/perf/__tests__/',
+      ],
+      transform,
+      testTimeout: 180e3,
       runner: './tools/remoteDeviceTestRunner/browserstackTestRunner.js',
       globals: {
         needForest: false,
