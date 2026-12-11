@@ -1,0 +1,71 @@
+# command: git diff --stat
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:39:29+08:00
+ 0REVIEW/00-INDEX.txt                               |   33 +
+ 0REVIEW/01-inspect.ts.txt                          |  271 ++++
+ 0REVIEW/02-graph.ts.txt                            |  242 ++++
+ 0REVIEW/03-verify.cjs.txt                          |  587 +++++++++
+ 0REVIEW/04-log-v1-jest-targeted.txt                |   31 +
+ 0REVIEW/05-log-v2-jest-full.txt                    |   11 +
+ 0REVIEW/06-log-v3-jest-types.txt                   |   16 +
+ 0REVIEW/07-log-v4-eslint.txt                       |   24 +
+ 0REVIEW/08-log-v5-build.txt                        |   90 ++
+ 0REVIEW/09-log-v6-pack.txt                         |   53 +
+ 0REVIEW/10-log-v6-consumer.txt                     |    7 +
+ 0REVIEW/11-log-v7-http.txt                         |   23 +
+ 0REVIEW/12-log-v8-browser.txt                      |   28 +
+ 0REVIEW/13-test-inspect-graph-onnode.ts.txt        |  207 +++
+ DESIGN.md                                          |  310 +++++
+ EVIDENCE.md                                        |  140 ++
+ babel.config.js                                    |   14 +
+ .../src/content/docs/en/api/effector/inspect.mdx   |   73 +
+ .../src/content/docs/ru/api/effector/inspect.mdx   |   73 +
+ examples/graph-visualizer/.gitignore               |    2 +
+ examples/graph-visualizer/README.md                |   89 ++
+ examples/graph-visualizer/build.cjs                |   27 +
+ examples/graph-visualizer/demo.ts                  |   67 +
+ examples/graph-visualizer/index.html               |  133 ++
+ examples/graph-visualizer/package.json             |   14 +
+ examples/graph-visualizer/serve.cjs                |   55 +
+ examples/graph-visualizer/verify.cjs               |  587 +++++++++
+ packages/effector/inspect.d.ts                     |    7 +-
+ packages/effector/inspector.d.ts                   |   42 +
+ packages/effector/inspector.ts                     |   14 +
+ packages/effector/package.json                     |   11 +
+ src/effector/__tests__/graph-visualizer.test.ts    |  232 ++++
+ .../__tests__/inspect-graph-onnode.test.ts         |  207 +++
+ src/effector/inspect.ts                            |   24 +-
+ src/inspector/graph.ts                             |  242 ++++
+ src/inspector/index.ts                             |    4 +
+ src/inspector/view.ts                              |  320 +++++
+ src/types/__tests__/effector/inspect.test.ts       |   68 +
+ src/types/src/globalSetup.ts                       |    2 +
+ tasks/effector.ts                                  |    1 +
+ tools/builder/packages.config.ts                   |    4 +
+ tools/builder/rollup.ts                            |   10 +
+ tsconfig.json                                      |    1 +
+ verification/RESULTS.md                            |  330 +++++
+ verification/artifacts/browser-checks.json         |   97 ++
+ verification/artifacts/dom-summary-full.json       |   33 +
+ verification/artifacts/dom-summary.json            |  294 +++++
+ verification/artifacts/graph-runtime.json          | 1394 ++++++++++++++++++++
+ verification/artifacts/graph-units.html            |  117 ++
+ verification/evidence/v1-jest-targeted.log         |   31 +
+ verification/evidence/v2-jest-full.log             |   11 +
+ verification/evidence/v3-jest-types.log            |   16 +
+ verification/evidence/v4-eslint.log                |   24 +
+ verification/evidence/v5-build.log                 |   90 ++
+ verification/evidence/v6-consumer.log              |    7 +
+ verification/evidence/v6-pack.log                  |   53 +
+ verification/evidence/v7-example-build.log         |    9 +
+ verification/evidence/v7-http.log                  |   23 +
+ verification/evidence/v8-browser.log               |   28 +
+ verification/evidence/v9-git-diff-cached.log       |    4 +
+ verification/evidence/v9-git-diff-stat.log         |   71 +
+ verification/evidence/v9-git-status.log            |   70 +
+ verification/evidence/v9-git-untracked.log         |    4 +
+ verification/run-all.sh                            |  207 +++
+ verification/screenshots/graph-visualizer-full.png |  Bin 0 -> 221991 bytes
+ .../screenshots/graph-visualizer-units.png         |  Bin 0 -> 136113 bytes
+ 66 files changed, 7298 insertions(+), 11 deletions(-)
+# exit: 0

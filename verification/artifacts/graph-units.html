@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Effector graph visualizer — rendered artifact</title>
+<style>
+
+      :root {
+        color-scheme: light;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          sans-serif;
+        color: #1f2937;
+        background: #f6f7f9;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+      p {
+        line-height: 1.5;
+      }
+      code {
+        padding: 1px 4px;
+        border-radius: 4px;
+        background: #e9edf2;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 8px;
+      }
+      button {
+        padding: 7px 12px;
+        border: 1px solid #b9c3d0;
+        border-radius: 6px;
+        background: #ffffff;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #eef2f7;
+      }
+      #state,
+      #effect-status {
+        margin: 6px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      #effect-status {
+        color: #5b6b82;
+      }
+      .effector-graph {
+        margin-top: 24px;
+      }
+      .effector-graph h2 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+      .effector-graph-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .effector-graph-controls input[type="search"] {
+        min-width: 260px;
+        padding: 6px 8px;
+        border: 1px solid #b9c3d0;
+        border-radius: 6px;
+      }
+      .effector-graph-controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .effector-graph-status,
+      .effector-graph-legend {
+        margin: 6px 0;
+        color: #5b6b82;
+      }
+      .effector-graph-viewport {
+        overflow: auto;
+        max-height: 72vh;
+        border: 1px solid #d7dde6;
+        border-radius: 10px;
+        background:
+          linear-gradient(90deg, rgba(31, 41, 55, 0.04) 1px, transparent 1px),
+          linear-gradient(rgba(31, 41, 55, 0.04) 1px, transparent 1px),
+          #ffffff;
+        background-size: 24px 24px;
+      }
+      .effector-graph-viewport svg {
+        display: block;
+      }
+      .effector-graph-viewport text {
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          sans-serif;
+        pointer-events: none;
+      }
+    
+</style>
+</head>
+<body>
+<section class="effector-graph" aria-label="Effector graph visualizer"><h2>Effector graph</h2><div class="effector-graph-controls"><input type="search" placeholder="Find a unit by name or ID" aria-label="Find a unit by name or ID"><label><input type="checkbox"> Show internal nodes and ownership</label><button type="button">Refresh graph</button><button type="button">Zoom out</button><button type="button">Zoom in</button></div><p class="effector-graph-status" aria-live="polite">22 of 22 nodes · 22 visible relationships</p><p class="effector-graph-legend">Green: store · Blue: event · Orange: effect. Solid arrows: updates; dashed arrows: ownership; dotted arrows: links.</p><div class="effector-graph-viewport"><svg role="img" aria-label="Directed relationships between Effector stores, events, effects and internal nodes" viewBox="0 0 1650 658" width="1650" height="658" style="width: 1650px; height: 658px;"><defs><marker id="effector-graph-arrow-0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#596b86"></path></marker></defs><path d="M230,487 C265,487 265,383 300,383" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="2" data-target="5"><title>next: increment → $count</title></path><path d="M230,487 C265,487 265,279 300,279" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="2" data-target="18"><title>next: increment → saveCount</title></path><path d="M230,383 C265,383 265,383 300,383" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="3" data-target="5"><title>next: reset → $count</title></path><path d="M230,279 C265,279 265,383 300,383" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="6" data-target="5"><title>next: reinit → $count</title></path><path d="M490,383 C525,383 525,487 560,487" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="5" data-target="4"><title>next: $count → updates</title></path><path d="M490,383 C525,383 525,383 560,383" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="5" data-target="11"><title>next: $count → $doubled</title></path><path d="M490,383 C655,383 655,279 820,279" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="5" data-target="14"><title>next: $count → combine($count, $doubled)</title></path><path d="M750,383 C785,383 785,383 820,383" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="11" data-target="10"><title>next: $doubled → updates</title></path><path d="M750,383 C785,383 785,279 820,279" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="11" data-target="14"><title>next: $doubled → combine($count, $doubled)</title></path><path d="M1010,279 C1045,279 1045,279 1080,279" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="14" data-target="13"><title>next: combine($count, $doubled) → updates</title></path><path d="M490,279 C525,279 525,279 560,279" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="18" data-target="30"><title>next: saveCount → saveCount.inFlight</title></path><path d="M230,175 C265,175 265,175 300,175" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="19" data-target="20"><title>next: finally → done</title></path><path d="M230,175 C265,175 265,71 300,71" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="19" data-target="22"><title>next: finally → fail</title></path><path d="M230,175 C395,175 395,279 560,279" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="19" data-target="30"><title>next: finally → saveCount.inFlight</title></path><path d="M490,175 C525,175 525,175 560,175" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="20" data-target="24"><title>next: done → doneData</title></path><path d="M490,71 C525,71 525,71 560,71" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="22" data-target="26"><title>next: fail → failData</title></path><path d="M230,71 C395,71 395,279 560,279" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="31" data-target="30"><title>next: reinit → saveCount.inFlight</title></path><path d="M750,279 C785,279 785,175 820,175" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="30" data-target="29"><title>next: saveCount.inFlight → updates</title></path><path d="M750,279 C785,279 785,71 820,71" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="30" data-target="36"><title>next: saveCount.inFlight → inFlight</title></path><path d="M1010,71 C1045,71 1045,175 1080,175" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="36" data-target="35"><title>next: inFlight → updates</title></path><path d="M1010,71 C1045,71 1045,71 1080,71" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="36" data-target="39"><title>next: inFlight → pending</title></path><path d="M1270,71 C1305,71 1305,71 1340,71" fill="none" stroke="#596b86" stroke-width="1.6" marker-end="url(#effector-graph-arrow-0)" data-kind="next" data-source="39" data-target="38"><title>next: pending → updates</title></path><g data-kind="event" data-id="2" transform="translate(40, 456)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">increment</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 2</text><title>increment (event, 2)</title></g><g data-kind="event" data-id="3" transform="translate(40, 352)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">reset</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 3</text><title>reset (event, 3)</title></g><g data-kind="event" data-id="4" transform="translate(560, 456)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">updates</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 4</text><title>updates (event, 4)</title></g><g data-kind="event" data-id="6" transform="translate(40, 248)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">reinit</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 6</text><title>reinit (event, 6)</title></g><g data-kind="store" data-id="5" transform="translate(300, 352)"><rect width="190" height="62" rx="8" fill="#dff3e8" stroke="#2f7d59"></rect><text x="12" y="25" fill="#1f2937" font-size="13">$count</text><text x="12" y="45" fill="#5b6b82" font-size="12">store · 5</text><title>$count (store, 5)</title></g><g data-kind="event" data-id="10" transform="translate(820, 352)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">updates</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 10</text><title>updates (event, 10)</title></g><g data-kind="store" data-id="11" transform="translate(560, 352)"><rect width="190" height="62" rx="8" fill="#dff3e8" stroke="#2f7d59"></rect><text x="12" y="25" fill="#1f2937" font-size="13">$doubled</text><text x="12" y="45" fill="#5b6b82" font-size="12">store · 11</text><title>$doubled (store, 11)</title></g><g data-kind="event" data-id="13" transform="translate(1080, 248)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">updates</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 13</text><title>updates (event, 13)</title></g><g data-kind="store" data-id="14" transform="translate(820, 248)"><rect width="190" height="62" rx="8" fill="#dff3e8" stroke="#2f7d59"></rect><text x="12" y="25" fill="#1f2937" font-size="13">combine($count, $double…</text><text x="12" y="45" fill="#5b6b82" font-size="12">store · 14</text><title>combine($count, $doubled) (store, 14)</title></g><g data-kind="effect" data-id="18" transform="translate(300, 248)"><rect width="190" height="62" rx="8" fill="#ffe6c7" stroke="#a05a11"></rect><text x="12" y="25" fill="#1f2937" font-size="13">saveCount</text><text x="12" y="45" fill="#5b6b82" font-size="12">effect · 18</text><title>saveCount (effect, 18)</title></g><g data-kind="event" data-id="19" transform="translate(40, 144)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">finally</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 19</text><title>finally (event, 19)</title></g><g data-kind="event" data-id="20" transform="translate(300, 144)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">done</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 20</text><title>done (event, 20)</title></g><g data-kind="event" data-id="22" transform="translate(300, 40)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">fail</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 22</text><title>fail (event, 22)</title></g><g data-kind="event" data-id="24" transform="translate(560, 144)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">doneData</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 24</text><title>doneData (event, 24)</title></g><g data-kind="event" data-id="26" transform="translate(560, 40)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">failData</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 26</text><title>failData (event, 26)</title></g><g data-kind="event" data-id="29" transform="translate(820, 144)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">updates</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 29</text><title>updates (event, 29)</title></g><g data-kind="event" data-id="31" transform="translate(40, 40)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">reinit</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 31</text><title>reinit (event, 31)</title></g><g data-kind="store" data-id="30" transform="translate(560, 248)"><rect width="190" height="62" rx="8" fill="#dff3e8" stroke="#2f7d59"></rect><text x="12" y="25" fill="#1f2937" font-size="13">saveCount.inFlight</text><text x="12" y="45" fill="#5b6b82" font-size="12">store · 30</text><title>saveCount.inFlight (store, 30)</title></g><g data-kind="event" data-id="35" transform="translate(1080, 144)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">updates</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 35</text><title>updates (event, 35)</title></g><g data-kind="store" data-id="36" transform="translate(820, 40)"><rect width="190" height="62" rx="8" fill="#dff3e8" stroke="#2f7d59"></rect><text x="12" y="25" fill="#1f2937" font-size="13">inFlight</text><text x="12" y="45" fill="#5b6b82" font-size="12">store · 36</text><title>inFlight (store, 36)</title></g><g data-kind="event" data-id="38" transform="translate(1340, 40)"><rect width="190" height="62" rx="8" fill="#e3ecff" stroke="#3b5fa8"></rect><text x="12" y="25" fill="#1f2937" font-size="13">updates</text><text x="12" y="45" fill="#5b6b82" font-size="12">event · 38</text><title>updates (event, 38)</title></g><g data-kind="store" data-id="39" transform="translate(1080, 40)"><rect width="190" height="62" rx="8" fill="#dff3e8" stroke="#2f7d59"></rect><text x="12" y="25" fill="#1f2937" font-size="13">pending</text><text x="12" y="45" fill="#5b6b82" font-size="12">store · 39</text><title>pending (store, 39)</title></g></svg></div></section>
+</body>
+</html>

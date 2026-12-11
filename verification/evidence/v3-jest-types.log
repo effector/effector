@@ -1,0 +1,16 @@
+# command: npx jest --config=jest.config.js --selectProjects types --testPathPatterns=inspect --runInBand --verbose --reporters=default
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:35:25+08:00
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Running one project: types
+PASS types src/types/__tests__/effector/inspect.test.ts
+  inspect graph typings
+    ✓ onNode receives Node with array family fields (44 ms)
+    ✓ effector/inspector exposes graph capture and view types (3 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       2 passed, 2 total
+Snapshots:   2 passed, 2 total
+Time:        0.646 s, estimated 1 s
+Ran all test suites matching inspect.
+# exit: 0

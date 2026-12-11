@@ -1,0 +1,23 @@
+# command: step_v7_http
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:38:40+08:00
+# server pid: 286728, ready: yes
+# serve log: Graph visualizer: http://127.0.0.1:8875 
+== GET / ==
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Date: Thu, 10 Dec 2026 20:38:40 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+== GET /dist/demo.js ==
+HTTP/1.1 200 OK
+Content-Type: text/javascript; charset=utf-8
+Date: Thu, 10 Dec 2026 20:38:40 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+# statuses: root=200 demo.js=200 traversal=403 missing=404
+# exit: 0

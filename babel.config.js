@@ -64,6 +64,20 @@ const aliases = {
   },
   'effector-solid': resolveFromSources('solid'),
   Builder: resolveFromSources('../tools/builder'),
+  'effector/inspect': {
+    esm: 'effector/inspect',
+    compat: null,
+    build: null,
+    test: null,
+    default: null,
+  },
+  'effector/inspector': {
+    esm: 'effector/inspector',
+    compat: null,
+    build: null,
+    test: null,
+    default: null,
+  },
   effector: {
     esm: 'effector/effector.mjs',
     compat: 'effector/compat',

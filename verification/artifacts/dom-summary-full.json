@@ -1,0 +1,33 @@
+{
+  "countsByKind": {
+    "event": 15,
+    "store": 6,
+    "effect": 1,
+    "on": 6,
+    "sample": 1,
+    "map": 5,
+    "combine": 2,
+    "watch": 4,
+    "crosslink": 1,
+    "filterMap": 2
+  },
+  "edgesByKind": {
+    "owner": 67,
+    "link": 67
+  },
+  "sampleOwnerTitles": [
+    "owner: $count → updates",
+    "owner: on → $count",
+    "owner: on → $count",
+    "owner: on → $count",
+    "owner: $doubled → updates"
+  ],
+  "sampleLinkTitles": [
+    "link: increment → on",
+    "link: increment → sample",
+    "link: reset → on",
+    "link: reinit → on",
+    "link: $count → updates"
+  ],
+  "status": "43 of 43 nodes · 176 visible relationships"
+}

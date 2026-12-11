@@ -1,0 +1,53 @@
+# command: bash -lc cd\ npm/effector\ \&\&\ npm\ pack\ --dry-run
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:38:37+08:00
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice
+npm notice 📦  effector@23.5.2
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 57.3kB README.md
+npm notice 6.3kB babel-plugin-react.js
+npm notice 34.9kB babel-plugin.js
+npm notice 94.0kB babel-plugin.js.map
+npm notice 128.5kB compat.d.ts
+npm notice 35.2kB compat.js
+npm notice 181.9kB compat.js.map
+npm notice 128.5kB effector.cjs.d.ts
+npm notice 31.6kB effector.cjs.js
+npm notice 175.8kB effector.cjs.js.map
+npm notice 31.7kB effector.mjs
+npm notice 128.5kB effector.mjs.d.ts
+npm notice 176.1kB effector.mjs.map
+npm notice 128.5kB effector.umd.d.ts
+npm notice 31.6kB effector.umd.js
+npm notice 176.3kB effector.umd.js.map
+npm notice 10B enable_debug_traces.d.ts
+npm notice 130B enable_debug_traces.js
+npm notice 422B enable_debug_traces.js.map
+npm notice 153B enable_debug_traces.mjs
+npm notice 422B enable_debug_traces.mjs.map
+npm notice 128.5kB index.d.ts
+npm notice 2.5kB inspect.d.ts
+npm notice 1.6kB inspect.js
+npm notice 8.6kB inspect.js.map
+npm notice 1.6kB inspect.mjs
+npm notice 8.6kB inspect.mjs.map
+npm notice 701B inspector.d.ts
+npm notice 8.1kB inspector.js
+npm notice 28.8kB inspector.js.map
+npm notice 8.1kB inspector.mjs
+npm notice 28.8kB inspector.mjs.map
+npm notice 3.2kB package.json
+npm notice Tarball Details
+npm notice name: effector
+npm notice version: 23.5.2
+npm notice filename: effector-23.5.2.tgz
+npm notice package size: 426.3 kB
+npm notice unpacked size: 1.8 MB
+npm notice shasum: 1e3bf41fb522a5278eb6528903c6391963e09782
+npm notice integrity: sha512-nnEglAC/9dKtO[...]Utbdi+Fgy6elg==
+npm notice total files: 34
+npm notice
+effector-23.5.2.tgz
+# exit: 0

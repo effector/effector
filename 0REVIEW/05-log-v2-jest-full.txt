@@ -1,0 +1,11 @@
+# command: npx jest --config=jest.config.js --runInBand
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:36:04+08:00
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+Test Suites: 175 passed, 175 total
+Tests:       2 skipped, 2792 passed, 2794 total
+Snapshots:   2291 passed, 2291 total
+Time:        91.719 s
+Ran all test suites in 7 projects.
+# exit: 0

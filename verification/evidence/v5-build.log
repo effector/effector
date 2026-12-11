@@ -1,0 +1,90 @@
+# command: step_v5_build
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:38:05+08:00
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> effector-dev@1.25.2 build
+> node tools/build
+
+generate build script
+build
+ DONE   beforeAll  task complete
+running with config
+{ ignore: [], only: [] }
+ DONE   forest  task complete
+ DONE   effector-vue  task complete
+ DONE   effector-solid  task complete
+ DONE   effector-react  task complete
+ DONE   effector  task complete
+ DONE   build complete  all tasks finished successfully
+# note: build rewrote packages/forest/package.json; restoring it
+# note: restored packages/forest/package.json
+# git status after build:
+ A 0REVIEW/00-INDEX.txt
+ A 0REVIEW/01-inspect.ts.txt
+ A 0REVIEW/02-graph.ts.txt
+ A 0REVIEW/03-verify.cjs.txt
+ A 0REVIEW/04-log-v1-jest-targeted.txt
+ A 0REVIEW/05-log-v2-jest-full.txt
+ A 0REVIEW/06-log-v3-jest-types.txt
+ A 0REVIEW/07-log-v4-eslint.txt
+ A 0REVIEW/08-log-v5-build.txt
+ A 0REVIEW/09-log-v6-pack.txt
+ A 0REVIEW/10-log-v6-consumer.txt
+ A 0REVIEW/11-log-v7-http.txt
+ A 0REVIEW/12-log-v8-browser.txt
+ A 0REVIEW/13-test-inspect-graph-onnode.ts.txt
+ A 0REVIEW/14-test-graph-visualizer.ts.txt
+ A DESIGN.md
+ A EVIDENCE.md
+ M babel.config.js
+ M documentation/src/content/docs/en/api/effector/inspect.mdx
+ M documentation/src/content/docs/ru/api/effector/inspect.mdx
+ A examples/graph-visualizer/.gitignore
+ A examples/graph-visualizer/README.md
+ A examples/graph-visualizer/build.cjs
+ A examples/graph-visualizer/demo.ts
+ A examples/graph-visualizer/index.html
+ A examples/graph-visualizer/package.json
+ A examples/graph-visualizer/serve.cjs
+ A examples/graph-visualizer/verify.cjs
+ M packages/effector/inspect.d.ts
+ A packages/effector/inspector.d.ts
+ A packages/effector/inspector.ts
+ M packages/effector/package.json
+ A src/effector/__tests__/graph-visualizer.test.ts
+ A src/effector/__tests__/inspect-graph-onnode.test.ts
+ M src/effector/inspect.ts
+ A src/inspector/graph.ts
+ A src/inspector/index.ts
+ A src/inspector/view.ts
+ A src/types/__tests__/effector/inspect.test.ts
+ M src/types/src/globalSetup.ts
+ M tasks/effector.ts
+ M tools/builder/packages.config.ts
+ M tools/builder/rollup.ts
+ M tsconfig.json
+ A verification/RESULTS.md
+ A verification/artifacts/browser-checks.json
+ A verification/artifacts/dom-summary-full.json
+ A verification/artifacts/dom-summary.json
+ A verification/artifacts/graph-runtime.json
+ A verification/artifacts/graph-units.html
+ A verification/evidence/v1-jest-targeted.log
+ A verification/evidence/v2-jest-full.log
+ A verification/evidence/v3-jest-types.log
+ A verification/evidence/v4-eslint.log
+ A verification/evidence/v5-build.log
+ A verification/evidence/v6-consumer.log
+ A verification/evidence/v6-pack.log
+ A verification/evidence/v7-example-build.log
+ A verification/evidence/v7-http.log
+ A verification/evidence/v8-browser.log
+ A verification/evidence/v9-git-diff-cached.log
+ A verification/evidence/v9-git-diff-stat.log
+ A verification/evidence/v9-git-status.log
+ A verification/evidence/v9-git-untracked.log
+ A verification/run-all.sh
+ A verification/screenshots/graph-visualizer-full.png
+ A verification/screenshots/graph-visualizer-units.png
+# exit: 0

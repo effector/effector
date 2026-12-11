@@ -31,6 +31,12 @@
       "require": "./inspect.js",
       "default": "./inspect.mjs"
     },
+    "./inspector": {
+      "types": "./inspector.d.ts",
+      "import": "./inspector.mjs",
+      "require": "./inspector.js",
+      "default": "./inspector.mjs"
+    },
     "./enable_debug_traces": {
       "types": "./enable_debug_traces.d.ts",
       "import": "./enable_debug_traces.mjs",
@@ -67,6 +73,11 @@
     "inspect.mjs",
     "inspect.mjs.map",
     "inspect.d.ts",
+    "inspector.js",
+    "inspector.js.map",
+    "inspector.mjs",
+    "inspector.mjs.map",
+    "inspector.d.ts",
     "babel-plugin.js",
     "babel-plugin.js.map",
     "babel-plugin-react.js",

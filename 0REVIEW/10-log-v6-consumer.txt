@@ -1,0 +1,7 @@
+# command: step_v6_consumer
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:38:39+08:00
+inspector exports: captureGraph,layoutGraph,mountGraph,unitGraph
+mountGraph: function
+inspectGraph: function
+# exit: 0

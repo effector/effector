@@ -1,0 +1,97 @@
+{
+  "url": "http://127.0.0.1:8876/",
+  "browser": {
+    "name": "chromium",
+    "version": "131.0.6778.33"
+  },
+  "viewport": {
+    "width": 1440,
+    "height": 1200
+  },
+  "checks": [
+    {
+      "name": "B1 page loads",
+      "ok": true,
+      "details": "title=\"Effector graph visualizer\", heading=\"Effector graph\""
+    },
+    {
+      "name": "B2 node kinds render",
+      "ok": true,
+      "details": "total=22, store=6, event=15, effect=1, kind fills match=true"
+    },
+    {
+      "name": "B3 cards show real units",
+      "ok": true,
+      "details": "stores contain $count/$doubled, events contain increment/reset, effects contain saveCount"
+    },
+    {
+      "name": "B4 propagation arrows",
+      "ok": true,
+      "details": "solid arrows=22, next edges=22, next edges solid=true"
+    },
+    {
+      "name": "B5 legend explains kinds and edges",
+      "ok": true,
+      "details": "legend=\"Green: store · Blue: event · Orange: effect. Solid arrows: updates; dashed arrows: ownership; dotted arrows: links.\""
+    },
+    {
+      "name": "B6 unit view hides internal nodes",
+      "ok": true,
+      "details": "sample cards in unit view=0"
+    },
+    {
+      "name": "B7 rendered nodes match runtime snapshot",
+      "ok": true,
+      "details": "cards=22, runtime unit nodes=22, ids match=true, labels match=true"
+    },
+    {
+      "name": "B8 rendered relationships match runtime unitGraph",
+      "ok": true,
+      "details": "arrows=22, runtime next edges=22, id pairs match=true, titles match=true"
+    },
+    {
+      "name": "B9 Increment drives the real store",
+      "ok": true,
+      "details": "#state=\"count: 1 · doubled: 2\""
+    },
+    {
+      "name": "B10 Reset drives the real store",
+      "ok": true,
+      "details": "#state=\"count: 0 · doubled: 0\""
+    },
+    {
+      "name": "B11 internal view and ownership edges",
+      "ok": true,
+      "details": "sample cards visible, owner paths=67, link paths=67, dash mapping match=true"
+    },
+    {
+      "name": "B12 render cap and status",
+      "ok": true,
+      "details": "cards=250, status=\"250 of 1243 nodes · 260 visible relationships · limited to 250: search to focus the graph\""
+    },
+    {
+      "name": "B13 search across the render cap",
+      "ok": true,
+      "details": "svg contains \"$extra-299\" and the cap notice is gone"
+    },
+    {
+      "name": "B14 dispose tears down the view",
+      "ok": true,
+      "details": "#graph children=0, status=\"visualizer and capture disposed\""
+    },
+    {
+      "name": "B15 no browser errors",
+      "ok": true,
+      "details": "console errors=0, page errors=0"
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "artifacts": [
+    "/workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/graph-runtime.json",
+    "/workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/dom-summary.json",
+    "/workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/graph-units.html",
+    "/workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/dom-summary-full.json",
+    "/workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/browser-checks.json"
+  ]
+}

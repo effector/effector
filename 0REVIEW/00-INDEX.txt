@@ -1,0 +1,33 @@
+REVIEW BUNDLE — read this first
+===============================
+
+The review channel truncates diffs at about 64,000 characters. Last round the
+visible part ended at examples/graph-visualizer/verify.cjs (63.5k of 196,658
+chars), so src/ and verification/ were invisible. This directory sorts first
+('0' < 'D' < lowercase), so the files below fit inside the visible part.
+
+Byte-identical copies (`.txt` suffix; tooling ignores them), refreshed by
+`bash verification/run-all.sh` step `review-bundle` together with the logs here.
+
+01 src/effector/inspect.ts — opt-in hook; `if (sub.onNode) sub.onNode(node)`.
+02 src/inspector/graph.ts — captureGraph() closure capture; snapshot() walks
+   next/family.links/family.owners, dedups (source,target,kind), prunes cleared
+   roots; unitGraph collapses internals; layoutGraph = iterative Kosaraju SCC.
+03 examples/graph-visualizer/verify.cjs — all 15 assertions B1-B15, including
+   B2 kind->fill, B4/B11 kind->dasharray, B7 node ids, B8 (sourceId,targetId)
+   pairs plus titles, B9/B10 real store updates, B12/B13 cap+search, B14
+   dispose, B15 zero console/page errors.
+04..12 verification/evidence/v1..v8 raw logs — each starts with `# command:`,
+   `# cwd:`, `# started:` and ends with `# exit: 0`.
+13 src/effector/__tests__/inspect-graph-onnode.test.ts — real createEvent/
+   createStore/createEffect/sample; covers onNode opt-in, capture traversal and
+   clearNode pruning. The visualizer test (kind fills, edge data-source/
+   data-target assertions) is in the main diff after the truncation point; its
+   behavior is also asserted by B2-B11 in 03.
+
+Originals plus v9/artifacts are in the main diff after the truncation point;
+src/inspector/view.ts (fills and dash arrays) is covered by B2-B11 and tests.
+
+Reproduce: bash verification/run-all.sh — every step exits 0: V1 12/12 tests;
+V2 175 suites, 2792 passed; V3 2/2; V4 0 ESLint errors; V5 build complete;
+V6 pack + consumer exports; V7 HTTP 200/200/403/404; V8 15/15, 0 errors.

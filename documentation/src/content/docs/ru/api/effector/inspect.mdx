@@ -159,6 +159,79 @@ const $count = createStore(0);
 // выведет "store $count" в консоль
 ```
 
+## Связи графа (#inspect-graph-relationships)
+
+`inspectGraph` также может отдавать реальные узлы графа, чтобы инструменты могли визуализировать связи между юнитами и внутренними узлами вычислений. Это включается явно: передайте `onNode`, и effector будет сообщать узел каждого юнита, объявленного после подписки; без `onNode` ничего не меняется.
+
+```ts
+import { createEvent, createStore } from "effector";
+import type { Node } from "effector";
+import { inspectGraph } from "effector/inspect";
+
+const nodes = new Map<string, Node>();
+
+const stop = inspectGraph({
+  fn: () => {},
+  onNode(node) {
+    nodes.set(node.id, node);
+  },
+});
+
+const started = createEvent({ name: "started" });
+const $count = createStore(0, { name: "$count" }).on(
+  started,
+  (count) => count + 1,
+);
+
+// читайте живой граф во время отрисовки
+for (const node of nodes.values()) {
+  console.log(
+    node.meta.name,
+    "updates:",
+    node.next.map((target) => target.meta.name),
+    "owners:",
+    node.family.owners.map((owner) => owner.meta.name),
+  );
+}
+
+stop();
+```
+
+`node.next` — это реальный граф распространения: каждый элемент получает обновления от узла. `node.family.owners` и `node.family.links` описывают владение, которое также используется `clearNode` при очистке. Ребро владения направлено от владельца к узлу, которым он владеет; ребро связи направлено от узла к его link-узлу.
+
+Связи могут появляться после объявления юнита (например, через `.on`, `sample` или `forward`), поэтому читайте их во время отрисовки, а не в момент объявления. В инструментах узлы нужно считать доступными только для чтения: изменение массивов вроде `next` меняет поведение effector. Отписка останавливает уведомления; подписка не очищает Map, заполненный в `onNode`, поэтому освободите его самостоятельно:
+
+```ts
+stop();
+nodes.clear();
+```
+
+Переиспользуемые сбор графа и SVG-визуализатор доступны из `effector/inspector`:
+
+```ts
+import { captureGraph, mountGraph } from "effector/inspector";
+
+const capture = captureGraph();
+// создайте юниты, которые должен увидеть визуализатор
+const view = mountGraph(document.getElementById("graph")!, capture);
+// прочитайте изменения, сделанные после объявления юнитов
+view.refresh();
+// освободите DOM и подписку на граф
+view.dispose();
+capture.dispose();
+```
+
+Полноценный браузерный пример на этой точке входа находится в [examples/graph-visualizer](https://github.com/effector/effector/tree/master/examples/graph-visualizer). Он показывает stores, events, effects, рёбра распространения и владения, поддерживает поиск и масштабирование. Запуск:
+
+```bash
+cd examples/graph-visualizer
+npm install
+npm run build
+npm start
+```
+
+Затем откройте `http://127.0.0.1:8875`.
+
 ## `withRegion` (#inspect-graph-withRegion)
 
 Метаданные, предоставленные через корневой узел региона, доступны при объявлении.

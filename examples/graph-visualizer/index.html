@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Effector graph visualizer</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          sans-serif;
+        color: #1f2937;
+        background: #f6f7f9;
+      }
+      body {
+        margin: 0;
+      }
+      main {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+      p {
+        line-height: 1.5;
+      }
+      code {
+        padding: 1px 4px;
+        border-radius: 4px;
+        background: #e9edf2;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 20px 0 8px;
+      }
+      button {
+        padding: 7px 12px;
+        border: 1px solid #b9c3d0;
+        border-radius: 6px;
+        background: #ffffff;
+        color: inherit;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #eef2f7;
+      }
+      #state,
+      #effect-status {
+        margin: 6px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      #effect-status {
+        color: #5b6b82;
+      }
+      .effector-graph {
+        margin-top: 24px;
+      }
+      .effector-graph h2 {
+        margin: 0 0 12px;
+        font-size: 20px;
+      }
+      .effector-graph-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .effector-graph-controls input[type="search"] {
+        min-width: 260px;
+        padding: 6px 8px;
+        border: 1px solid #b9c3d0;
+        border-radius: 6px;
+      }
+      .effector-graph-controls label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .effector-graph-status,
+      .effector-graph-legend {
+        margin: 6px 0;
+        color: #5b6b82;
+      }
+      .effector-graph-viewport {
+        overflow: auto;
+        max-height: 72vh;
+        border: 1px solid #d7dde6;
+        border-radius: 10px;
+        background:
+          linear-gradient(90deg, rgba(31, 41, 55, 0.04) 1px, transparent 1px),
+          linear-gradient(rgba(31, 41, 55, 0.04) 1px, transparent 1px),
+          #ffffff;
+        background-size: 24px 24px;
+      }
+      .effector-graph-viewport svg {
+        display: block;
+      }
+      .effector-graph-viewport text {
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+          sans-serif;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Effector graph visualizer</h1>
+      <p>
+        The graph is captured from the real effector runtime in
+        <code>src/effector</code>. Units and relationships are created below
+        after the capture starts, so the view reflects actual runtime nodes.
+      </p>
+      <div class="actions">
+        <button id="increment" type="button">Increment</button>
+        <button id="reset" type="button">Reset</button>
+        <button id="more" type="button">Add 300 stores</button>
+        <button id="dispose" type="button">Dispose visualizer</button>
+      </div>
+      <p id="state" aria-live="polite"></p>
+      <p id="effect-status" aria-live="polite"></p>
+      <div id="graph"></div>
+    </main>
+    <script src="./dist/demo.js"></script>
+  </body>
+</html>
