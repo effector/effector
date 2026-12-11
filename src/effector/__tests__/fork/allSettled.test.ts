@@ -282,3 +282,21 @@ describe('transactions', () => {
     expect(scope.getState($store)).toEqual('value in scope1')
   })
 })
+
+test('unscoped effect completion does not settle scoped allSettled early', async () => {
+  const echoFx = createEffect((value?: number) => value)
+  const rootFx = createEffect(async () => await echoFx())
+  const saveFx = createEffect(async (value: number) => {
+    value = (await echoFx(value)) as number
+    value = (await echoFx(value)) as number
+    return await echoFx(value)
+  })
+  const $value = createStore(0).on(saveFx.doneData, (_, value) => value)
+
+  void rootFx()
+
+  const scope = fork()
+  await allSettled(saveFx, {scope, params: 7})
+
+  expect(scope.getState($value)).toBe(7)
+})

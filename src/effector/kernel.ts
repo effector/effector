@@ -245,7 +245,7 @@ export function launch(unit: any, payload?: any, upsert?: boolean) {
     meta = unit.meta
     pageForLaunch = 'page' in unit ? unit.page : pageForLaunch
     if (unit.stack) stackForLaunch = unit.stack
-    forkPageForLaunch = getForkPage(unit) || forkPageForLaunch
+    forkPageForLaunch = 'scope' in unit ? getForkPage(unit) : forkPageForLaunch
     unit = unit.target
   }
   if (forkPageForLaunch && forkPage && forkPageForLaunch !== forkPage) {
