@@ -1,0 +1,24 @@
+# command: npx eslint src/effector/inspect.ts src/inspector src/effector/__tests__/inspect-graph-onnode.test.ts src/effector/__tests__/graph-visualizer.test.ts
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:35:57+08:00
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+/workspace/output/reczz28iuvePkAxn/work/repo/src/effector/__tests__/graph-visualizer.test.ts
+  5:14  warning  'GraphData' is defined but never used  no-unused-vars
+
+/workspace/output/reczz28iuvePkAxn/work/repo/src/effector/__tests__/inspect-graph-onnode.test.ts
+  10:14  warning  'Node' is defined but never used       no-unused-vars
+  13:14  warning  'GraphData' is defined but never used  no-unused-vars
+
+/workspace/output/reczz28iuvePkAxn/work/repo/src/effector/inspect.ts
+  3:3  warning  'Subscription' is defined but never used  no-unused-vars
+  4:3  warning  'Stack' is defined but never used         no-unused-vars
+  5:3  warning  'Node' is defined but never used          no-unused-vars
+
+/workspace/output/reczz28iuvePkAxn/work/repo/src/inspector/view.ts
+  1:14  warning  'GraphCapture' is defined but never used  no-unused-vars
+  1:28  warning  'GraphData' is defined but never used     no-unused-vars
+
+✖ 8 problems (0 errors, 8 warnings)
+
+# exit: 0

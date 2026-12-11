@@ -1,0 +1,9 @@
+# command: bash -lc cd\ examples/graph-visualizer\ \&\&\ node\ build.cjs
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:38:39+08:00
+
+  dist/demo.js       77.1kb
+  dist/demo.js.map  157.5kb
+
+⚡ Done in 40ms
+# exit: 0

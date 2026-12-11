@@ -1,0 +1,14 @@
+{
+  "name": "effector-graph-visualizer-example",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Browser visualizer for live effector stores, events, effects and their relationships",
+  "scripts": {
+    "build": "node build.cjs",
+    "start": "node serve.cjs",
+    "verify": "node verify.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

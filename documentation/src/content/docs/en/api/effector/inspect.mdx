@@ -161,6 +161,79 @@ const $count = createStore(0);
 // logs "store $count" to console
 ```
 
+## Graph relationships (#inspect-graph-relationships)
+
+`inspectGraph` can also expose the actual graph nodes, so tools can render relationships between units and internal computation nodes. This is opt-in: pass `onNode` and effector reports the node for each unit declared after the subscription; without `onNode` nothing changes.
+
+```ts
+import { createEvent, createStore } from "effector";
+import type { Node } from "effector";
+import { inspectGraph } from "effector/inspect";
+
+const nodes = new Map<string, Node>();
+
+const stop = inspectGraph({
+  fn: () => {},
+  onNode(node) {
+    nodes.set(node.id, node);
+  },
+});
+
+const started = createEvent({ name: "started" });
+const $count = createStore(0, { name: "$count" }).on(
+  started,
+  (count) => count + 1,
+);
+
+// read the live graph when rendering
+for (const node of nodes.values()) {
+  console.log(
+    node.meta.name,
+    "updates:",
+    node.next.map((target) => target.meta.name),
+    "owners:",
+    node.family.owners.map((owner) => owner.meta.name),
+  );
+}
+
+stop();
+```
+
+`node.next` is the real propagation graph: each entry receives updates from the node. `node.family.owners` and `node.family.links` describe ownership, which is also used by `clearNode` for cleanup. An owner edge points from the owner to the node it owns; a link edge points from the node to its link node.
+
+Relationships can be added after a unit is declared (for example by `.on`, `sample`, or `forward`), so read them when rendering, not when the declaration arrives. Treat nodes as read-only in tools: mutating arrays such as `next` changes effector behavior. Unsubscribe to stop notifications; the subscription does not clear a map populated in `onNode`, so dispose it yourself:
+
+```ts
+stop();
+nodes.clear();
+```
+
+The reusable capture and SVG viewer are available from `effector/inspector`:
+
+```ts
+import { captureGraph, mountGraph } from "effector/inspector";
+
+const capture = captureGraph();
+// create the units that the viewer should see
+const view = mountGraph(document.getElementById("graph")!, capture);
+// read updates made after unit declarations
+view.refresh();
+// release the DOM and the capture subscription
+view.dispose();
+capture.dispose();
+```
+
+A complete browser demo using this entry point lives in [examples/graph-visualizer](https://github.com/effector/effector/tree/master/examples/graph-visualizer). It shows stores, events, effects, their propagation and ownership edges, supports search and zoom, and can be run with:
+
+```bash
+cd examples/graph-visualizer
+npm install
+npm run build
+npm start
+```
+
+Then open `http://127.0.0.1:8875`.
+
 ## `withRegion` (#inspect-graph-withRegion)
 
 Meta-data provided via region's root node is available on declaration.

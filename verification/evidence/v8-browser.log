@@ -1,0 +1,28 @@
+# command: bash -lc cd\ examples/graph-visualizer\ \&\&\ npm\ run\ verify
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:38:40+08:00
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> effector-graph-visualizer-example@0.0.0 verify
+> node verify.cjs
+
+BROWSER: Chromium 131.0.6778.33 (playwright), viewport 1440x1200, url http://127.0.0.1:8876/
+PASS B1 page loads: title="Effector graph visualizer", heading="Effector graph"
+PASS B2 node kinds render: total=22, store=6, event=15, effect=1, kind fills match=true
+PASS B3 cards show real units: stores contain $count/$doubled, events contain increment/reset, effects contain saveCount
+PASS B4 propagation arrows: solid arrows=22, next edges=22, next edges solid=true
+PASS B5 legend explains kinds and edges: legend="Green: store · Blue: event · Orange: effect. Solid arrows: updates; dashed arrows: ownership; dotted arrows: links."
+PASS B6 unit view hides internal nodes: sample cards in unit view=0
+PASS B7 rendered nodes match runtime snapshot: cards=22, runtime unit nodes=22, ids match=true, labels match=true
+PASS B8 rendered relationships match runtime unitGraph: arrows=22, runtime next edges=22, id pairs match=true, titles match=true
+PASS B9 Increment drives the real store: #state="count: 1 · doubled: 2"
+PASS B10 Reset drives the real store: #state="count: 0 · doubled: 0"
+PASS B11 internal view and ownership edges: sample cards visible, owner paths=67, link paths=67, dash mapping match=true
+PASS B12 render cap and status: cards=250, status="250 of 1243 nodes · 260 visible relationships · limited to 250: search to focus the graph"
+PASS B13 search across the render cap: svg contains "$extra-299" and the cap notice is gone
+PASS B14 dispose tears down the view: #graph children=0, status="visualizer and capture disposed"
+PASS B15 no browser errors: console errors=0, page errors=0
+BROWSER CHECKS: 15 passed, 0 failed
+screenshots: /workspace/output/reczz28iuvePkAxn/work/repo/verification/screenshots/graph-visualizer-full.png, /workspace/output/reczz28iuvePkAxn/work/repo/verification/screenshots/graph-visualizer-units.png
+artifacts: /workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/graph-runtime.json, /workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/dom-summary.json, /workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/graph-units.html, /workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/dom-summary-full.json, /workspace/output/reczz28iuvePkAxn/work/repo/verification/artifacts/browser-checks.json
+# exit: 0

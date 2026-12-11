@@ -26,6 +26,8 @@ const RAW_REPORT_PATH = resolve(
 )
 const DEFAULT_PATHS = {
   effector: '../../../packages/effector/index.d.ts',
+  'effector/inspect': '../../../packages/effector/inspect.d.ts',
+  'effector/inspector': '../../../packages/effector/inspector.d.ts',
   'effector-react/scope': '../../../packages/effector-react/scope.d.ts',
   'effector-react': '../../../packages/effector-react/index.d.ts',
   'effector-solid/scope': '../../../packages/effector-solid/scope.d.ts',

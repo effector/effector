@@ -27,6 +27,7 @@ export default {
         ],
         'package.json',
         'inspect.d.ts',
+        'inspector.d.ts',
         'enable_debug_traces.d.ts',
       ]),
     () => massCopy('src/babel', 'npm/effector', ['babel-plugin-react.js']),

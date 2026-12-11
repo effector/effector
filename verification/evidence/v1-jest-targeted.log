@@ -1,0 +1,31 @@
+# command: npx jest --config=jest.config.js --selectProjects effector --testPathPatterns=\(inspect-graph-onnode\|graph-visualizer\) --runInBand --verbose --reporters=default
+# cwd: /workspace/output/reczz28iuvePkAxn/work/repo
+# started: 2026-12-11T04:35:20+08:00
+npm warn Unknown global config "python". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+Running one project: effector
+PASS effector src/effector/__tests__/graph-visualizer.test.ts
+  graph projection
+    ✓ unitGraph keeps propagation through maps and forward (16 ms)
+    ✓ layoutGraph keeps cycles in one column and terminates (3 ms)
+  mountGraph
+    ✓ renders real units, colors kinds, zooms and cleans up (201 ms)
+    ✓ limits rendered nodes but searches the full capture (386 ms)
+
+PASS effector src/effector/__tests__/inspect-graph-onnode.test.ts
+  inspectGraph onNode
+    ✓ is opt-in and reports actual unit nodes until unsubscribed (4 ms)
+    ✓ does not report synthetic region declarations as nodes (2 ms)
+    ✓ declaration subscription works without onNode (4 ms)
+  captureGraph
+    ✓ reads real relationships from live kernel nodes (23 ms)
+    ✓ reads relationships added after unit declarations (3 ms)
+    ✓ cleared links disappear from later snapshots (3 ms)
+    ✓ does not replay units created before the capture (2 ms)
+    ✓ dispose releases capture and is idempotent (3 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        3.162 s, estimated 4 s
+Ran all test suites matching (inspect-graph-onnode|graph-visualizer).
+# exit: 0

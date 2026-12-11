@@ -1,0 +1,294 @@
+{
+  "cards": [
+    {
+      "id": "2",
+      "kind": "event",
+      "label": "increment",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "3",
+      "kind": "event",
+      "label": "reset",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "4",
+      "kind": "event",
+      "label": "updates",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "6",
+      "kind": "event",
+      "label": "reinit",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "5",
+      "kind": "store",
+      "label": "$count",
+      "fill": "#dff3e8"
+    },
+    {
+      "id": "10",
+      "kind": "event",
+      "label": "updates",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "11",
+      "kind": "store",
+      "label": "$doubled",
+      "fill": "#dff3e8"
+    },
+    {
+      "id": "13",
+      "kind": "event",
+      "label": "updates",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "14",
+      "kind": "store",
+      "label": "combine($count, $double…",
+      "fill": "#dff3e8"
+    },
+    {
+      "id": "18",
+      "kind": "effect",
+      "label": "saveCount",
+      "fill": "#ffe6c7"
+    },
+    {
+      "id": "19",
+      "kind": "event",
+      "label": "finally",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "20",
+      "kind": "event",
+      "label": "done",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "22",
+      "kind": "event",
+      "label": "fail",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "24",
+      "kind": "event",
+      "label": "doneData",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "26",
+      "kind": "event",
+      "label": "failData",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "29",
+      "kind": "event",
+      "label": "updates",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "31",
+      "kind": "event",
+      "label": "reinit",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "30",
+      "kind": "store",
+      "label": "saveCount.inFlight",
+      "fill": "#dff3e8"
+    },
+    {
+      "id": "35",
+      "kind": "event",
+      "label": "updates",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "36",
+      "kind": "store",
+      "label": "inFlight",
+      "fill": "#dff3e8"
+    },
+    {
+      "id": "38",
+      "kind": "event",
+      "label": "updates",
+      "fill": "#e3ecff"
+    },
+    {
+      "id": "39",
+      "kind": "store",
+      "label": "pending",
+      "fill": "#dff3e8"
+    }
+  ],
+  "edges": [
+    {
+      "title": "next: increment → $count",
+      "dasharray": "",
+      "kind": "next",
+      "source": "2",
+      "target": "5"
+    },
+    {
+      "title": "next: increment → saveCount",
+      "dasharray": "",
+      "kind": "next",
+      "source": "2",
+      "target": "18"
+    },
+    {
+      "title": "next: reset → $count",
+      "dasharray": "",
+      "kind": "next",
+      "source": "3",
+      "target": "5"
+    },
+    {
+      "title": "next: reinit → $count",
+      "dasharray": "",
+      "kind": "next",
+      "source": "6",
+      "target": "5"
+    },
+    {
+      "title": "next: $count → updates",
+      "dasharray": "",
+      "kind": "next",
+      "source": "5",
+      "target": "4"
+    },
+    {
+      "title": "next: $count → $doubled",
+      "dasharray": "",
+      "kind": "next",
+      "source": "5",
+      "target": "11"
+    },
+    {
+      "title": "next: $count → combine($count, $doubled)",
+      "dasharray": "",
+      "kind": "next",
+      "source": "5",
+      "target": "14"
+    },
+    {
+      "title": "next: $doubled → updates",
+      "dasharray": "",
+      "kind": "next",
+      "source": "11",
+      "target": "10"
+    },
+    {
+      "title": "next: $doubled → combine($count, $doubled)",
+      "dasharray": "",
+      "kind": "next",
+      "source": "11",
+      "target": "14"
+    },
+    {
+      "title": "next: combine($count, $doubled) → updates",
+      "dasharray": "",
+      "kind": "next",
+      "source": "14",
+      "target": "13"
+    },
+    {
+      "title": "next: saveCount → saveCount.inFlight",
+      "dasharray": "",
+      "kind": "next",
+      "source": "18",
+      "target": "30"
+    },
+    {
+      "title": "next: finally → done",
+      "dasharray": "",
+      "kind": "next",
+      "source": "19",
+      "target": "20"
+    },
+    {
+      "title": "next: finally → fail",
+      "dasharray": "",
+      "kind": "next",
+      "source": "19",
+      "target": "22"
+    },
+    {
+      "title": "next: finally → saveCount.inFlight",
+      "dasharray": "",
+      "kind": "next",
+      "source": "19",
+      "target": "30"
+    },
+    {
+      "title": "next: done → doneData",
+      "dasharray": "",
+      "kind": "next",
+      "source": "20",
+      "target": "24"
+    },
+    {
+      "title": "next: fail → failData",
+      "dasharray": "",
+      "kind": "next",
+      "source": "22",
+      "target": "26"
+    },
+    {
+      "title": "next: reinit → saveCount.inFlight",
+      "dasharray": "",
+      "kind": "next",
+      "source": "31",
+      "target": "30"
+    },
+    {
+      "title": "next: saveCount.inFlight → updates",
+      "dasharray": "",
+      "kind": "next",
+      "source": "30",
+      "target": "29"
+    },
+    {
+      "title": "next: saveCount.inFlight → inFlight",
+      "dasharray": "",
+      "kind": "next",
+      "source": "30",
+      "target": "36"
+    },
+    {
+      "title": "next: inFlight → updates",
+      "dasharray": "",
+      "kind": "next",
+      "source": "36",
+      "target": "35"
+    },
+    {
+      "title": "next: inFlight → pending",
+      "dasharray": "",
+      "kind": "next",
+      "source": "36",
+      "target": "39"
+    },
+    {
+      "title": "next: pending → updates",
+      "dasharray": "",
+      "kind": "next",
+      "source": "39",
+      "target": "38"
+    }
+  ],
+  "legend": "Green: store · Blue: event · Orange: effect. Solid arrows: updates; dashed arrows: ownership; dotted arrows: links.",
+  "status": "22 of 22 nodes · 22 visible relationships"
+}

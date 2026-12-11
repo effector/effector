@@ -130,26 +130,30 @@ type Declaration = UnitDeclaration | Region
 
 const inspectGraphSubs = new Set<{
   fn: (declaration: Declaration) => void
+  onNode?: (node: Node) => void
 }>()
 
 setGraphInspector((node: Node | 'region', regionStack: RegionStack) => {
-  let decl: Declaration | undefined
-
   if (node === 'region') {
-    decl = readRegionStack(regionStack)
-  } else {
-    decl = readUnitDeclaration(node, regionStack)
+    const decl = readRegionStack(regionStack)
+    if (decl) {
+      inspectGraphSubs.forEach(sub => {
+        sub.fn(decl)
+      })
+    }
+    return
   }
 
-  if (decl) {
-    inspectGraphSubs.forEach(sub => {
-      sub.fn(decl!)
-    })
-  }
+  const decl = readUnitDeclaration(node, regionStack)
+  inspectGraphSubs.forEach(sub => {
+    if (decl) sub.fn(decl)
+    if (sub.onNode) sub.onNode(node)
+  })
 })
 
 export function inspectGraph(config: {
   fn: (declaration: Declaration) => void
+  onNode?: (node: Node) => void
 }): Subscription {
   inspectGraphSubs.add(config)
   return createSubscription(() => {

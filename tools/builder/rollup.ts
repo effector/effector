@@ -37,6 +37,8 @@ const externals = [
   'effector',
   'effector/effector.mjs',
   'effector/compat',
+  'effector/inspect',
+  'effector/inspector',
   'effector-react',
   'effector-react/effector-react.mjs',
   'effector-react/scope',
@@ -152,6 +154,14 @@ export async function rollupEffector() {
         es: dir(`npm/${name}/inspect.mjs`),
       },
       input: 'inspect',
+      inputExtension: 'ts',
+    }),
+    createEsCjs(name, {
+      file: {
+        cjs: dir(`npm/${name}/inspector.js`),
+        es: dir(`npm/${name}/inspector.mjs`),
+      },
+      input: 'inspector',
       inputExtension: 'ts',
     }),
     createEsCjs(name, {
