@@ -119,6 +119,40 @@ jobs:
       - name: compat tests fallback
         if: failure()
         run: echo 'cannot run compat tests'
+  # push-only job (no pull_request trigger): requires browserstack_username /
+  # browserstack_access_key repository secrets; missing secrets fail loudly
+  # here, while common-tests and local test commands are unaffected
+  perf-tests:
+    name: Perf tests
+    needs: [common-tests, build-packages]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - uses: actions/cache@v4
+        id: yarn-cache
+        with:
+          path: '**/node_modules'
+          key: node-24-modules-${{ hashFiles('**/yarn.lock') }}
+      - if: steps.yarn-cache.outputs.cache-hit != 'true'
+        run: yarn install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: effector-packages-${{ github.run_id }}
+      - run: yarn browserstack:perf
+        env:
+          BROWSERSTACK_USERNAME: ${{ secrets.browserstack_username }}
+          BROWSERSTACK_ACCESS_KEY: ${{ secrets.browserstack_access_key }}
+      - name: upload perf results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-results-${{ github.run_id }}
+          path: stats/perf/
+      - name: perf tests fallback
+        if: failure()
+        run: echo 'cannot run perf tests'
   publish-github:
     needs: [common-tests, build-packages]
     runs-on: ubuntu-latest
