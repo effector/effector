@@ -500,7 +500,13 @@ export const initRefInScope = (
       scope.fromSerialize && serialize !== 'ignore'
         ? serialize?.read || noopParser
         : noopParser
-    ref.current = parser(scope.values.sidMap[sid])
+    const serialized = scope.values.sidMap[sid]
+    if (isGetState) {
+      ref.current = parser(serialized)
+    } else {
+      /** the kernel is running: see `tryRunInit` */
+      ref.current = tryRunInit(parser, serialized, ref.current)
+    }
   } else {
     if (sourceRef.before && !softRead) {
       let isFresh = false
@@ -513,7 +519,14 @@ export const initRefInScope = (
               if (from) initRefInScope(scope, from, isGetState, isKernelCall)
               if (needToAssign) {
                 const value = from && refsMap[from.id].current
-                ref.current = cmd.fn ? cmd.fn(value) : value
+                if (!cmd.fn) {
+                  ref.current = value
+                } else if (isGetState) {
+                  ref.current = cmd.fn(value)
+                } else {
+                  /** the kernel is running: see `tryRunInit` */
+                  ref.current = tryRunInit(cmd.fn, value, ref.current)
+                }
               }
             }
             break
@@ -542,6 +555,25 @@ export const initRefInScope = (
   }
   if (sid) scope.sidIdMap[sid] = sourceRef.id
   refsMap[sourceRef.id] = ref
+}
+
+/**
+ * Lazy initialization of a scope ref can happen in the middle of the kernel loop
+ * (e.g. when a `sample` reads a derived store for the first time).
+ * An exception thrown by user code there (`map`/`combine` function, `serialize.read`)
+ * must not unwind `launch`, because `isRoot` would stay `false` forever and
+ * every later deferred launch (effect runners, effect results) would be dropped.
+ * It is reported like any other exception from user code (see `tryRun`)
+ * and the ref keeps its fallback value.
+ * Direct `scope.getState` calls are not affected: the error goes to the caller
+ */
+const tryRunInit = (fn: Function, arg: unknown, fallback: unknown) => {
+  try {
+    return fn(arg)
+  } catch (err) {
+    console.error(err)
+    return fallback
+  }
 }
 
 /** try catch for external functions */

@@ -946,3 +946,92 @@ describe('derived units are not allowed in values', () => {
     )
   })
 })
+
+describe('user code throwing while a scope ref is lazily initialized', () => {
+  let consoleError: jest.SpyInstance
+  beforeEach(() => {
+    consoleError = jest.spyOn(console, 'error').mockImplementation(() => {})
+  })
+  afterEach(() => {
+    consoleError.mockRestore()
+  })
+
+  /**
+   * effects settle only if the kernel is not stuck after the failure.
+   * The handler must be async: its result comes back through a deferred
+   * launch, which is what a stuck kernel drops
+   */
+  const expectKernelAlive = async () => {
+    const fx = createEffect(async () => 1)
+    const $result = createStore(0).on(fx.doneData, (_, x) => x)
+    const scope = fork()
+    await allSettled(fx, {scope})
+    expect(scope.getState($result)).toBe(1)
+    expect(scope.getState(fx.pending)).toBe(false)
+  }
+
+  test('store.map function', async () => {
+    const $list = createStore<Array<{id: number}>>([{id: 1}])
+    const $first = $list.map(list => list[0].id)
+    const read = createEvent()
+    const out = createEvent<number>()
+    sample({clock: read, source: $first, target: out})
+
+    const scope = fork({values: [[$list, []]]})
+    await allSettled(read, {scope})
+
+    expect(consoleError).toHaveBeenCalledTimes(1)
+    expect(scope.getState($first)).toBe(1)
+    await expectKernelAlive()
+  })
+
+  test('combine function', async () => {
+    const $list = createStore<Array<{id: number}>>([{id: 1}])
+    const $first = combine($list, list => list[0].id)
+    const read = createEvent()
+    const out = createEvent<number>()
+    sample({clock: read, source: $first, target: out})
+
+    const scope = fork({values: [[$list, []]]})
+    await allSettled(read, {scope})
+
+    expect(consoleError).toHaveBeenCalledTimes(1)
+    await expectKernelAlive()
+  })
+
+  test('serialize.read function', async () => {
+    const $date = createStore(new Date(0), {
+      sid: 'date',
+      serialize: {
+        write: date => date.toISOString(),
+        read: json => {
+          if (typeof json !== 'string') throw Error('malformed date')
+          return new Date(json)
+        },
+      },
+    })
+    const read = createEvent()
+    const out = createEvent<Date>()
+    sample({clock: read, source: $date, target: out})
+
+    const valid = fork({values: {date: '2000-01-01T00:00:00.000Z'}})
+    await allSettled(read, {scope: valid})
+    expect(valid.getState($date)).toEqual(new Date('2000-01-01T00:00:00.000Z'))
+    expect(consoleError).not.toHaveBeenCalled()
+
+    const broken = fork({values: {date: 1 as any}})
+    await allSettled(read, {scope: broken})
+
+    expect(consoleError).toHaveBeenCalledTimes(1)
+    expect(broken.getState($date)).toEqual(new Date(0))
+    await expectKernelAlive()
+  })
+
+  test('scope.getState still throws to its caller', () => {
+    const $list = createStore<Array<{id: number}>>([{id: 1}])
+    const $first = $list.map(list => list[0].id)
+
+    const scope = fork({values: [[$list, []]]})
+    expect(() => scope.getState($first)).toThrow()
+  })
+})
