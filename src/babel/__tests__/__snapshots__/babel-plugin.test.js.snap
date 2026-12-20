@@ -3994,15 +3994,7 @@ function nameClashCheck() {
   const event = createEvent()
   const store = createStore(0)
   const effect = createEffect()
-  const domainEvent = domain.createEvent({
-    loc: {
-      file: _effectorFileName,
-      line: 60,
-      column: 22,
-    },
-    name: 'domainEvent',
-    sid: '2a5kmh',
-  })
+  const domainEvent = domain.createEvent()
   const scope = fork(domain)
   const node = createNode()
   const a = attach({
@@ -4464,15 +4456,7 @@ function outerScope() {
     const event = createEvent()
     const store = createStore(0)
     const effect = createEffect()
-    const domainEvent = domain.createEvent({
-      loc: {
-        file: _effectorFileName,
-        line: 29,
-        column: 24,
-      },
-      name: 'domainEvent',
-      sid: 'pmdftk',
-    })
+    const domainEvent = domain.createEvent()
     const scope = fork(domain)
     const node = createNode()
     const a = attach({

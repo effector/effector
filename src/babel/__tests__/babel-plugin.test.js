@@ -1,11 +1,52 @@
 import fs from 'fs'
 import path from 'path'
-import {transformFileSync} from '@babel/core'
+import {transformFileSync, transformSync} from '@babel/core'
 import {formatCode} from './utils'
 
 import babelPlugin from '../babel-plugin'
 
 describe('babel-plugin', () => {
+  it('leaves unrelated member calls untouched without Effector imports', () => {
+    const source = `
+      const handler = Animated.event([], {
+        useNativeDriver: true,
+      })
+    `
+    const {code} = transformSync(source, {
+      configFile: false,
+      babelrc: false,
+      plugins: [babelPlugin],
+    })
+
+    expect(formatCode(code)).toBe(formatCode(source))
+  })
+
+  it('transforms legacy methods only on recognized domain receivers', () => {
+    const source = `
+      import {createDomain as makeDomain} from 'effector'
+      import {createDomain as makeOther} from 'other'
+      const domain = makeDomain()
+      const nested = domain.createDomain()
+      const alias = nested
+      const event = alias.event()
+      const unrelated = makeOther()
+      unrelated.event()
+      function shadow(domain) {
+        domain.event()
+      }
+    `
+    const {code} = transformSync(source, {
+      configFile: false,
+      babelrc: false,
+      plugins: [babelPlugin],
+    })
+
+    const formatted = formatCode(code)
+    expect(formatted).toMatch(/alias\.event\(\{\s+name: 'event',\s+sid:/)
+    expect(formatted).toContain('unrelated.event()')
+    expect(formatted).toContain('domain.event()')
+  })
+
   const fixturesDir = path.join(__dirname, 'fixtures')
   const testCases = fs
     .readdirSync(fixturesDir)

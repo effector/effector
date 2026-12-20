@@ -39,7 +39,6 @@ export default function effectorBabelPlugin(
     addNames,
     addLoc,
     debugSids,
-    transformLegacyDomainMethods,
     hmr,
     filename: enableFileName,
     reactMethods,
@@ -49,6 +48,12 @@ export default function effectorBabelPlugin(
     reactSsr,
     forceScope,
   } = fullConfig
+  const legacyDomainConfig = {
+    transformLegacyDomainMethods: fullConfig.transformLegacyDomainMethods,
+    importName,
+    domainCreators: new Set(fullConfig.domainCreators),
+    domainMethods: fullConfig.domainMethods,
+  }
   if (reactSsr) {
     console.error(
       '[effector/babel-plugin]: reactSsr option is deprecated, use imports from "effector-react" without aliases or /scope',
@@ -225,9 +230,8 @@ export default function effectorBabelPlugin(
         addFileNameIdentifier(addLoc, enableFileName, t, path, state)
 
         processLegacyDomainHooks(
-          t,
           domainMethodParsers,
-          transformLegacyDomainMethods,
+          legacyDomainConfig,
           path,
           state,
         )
