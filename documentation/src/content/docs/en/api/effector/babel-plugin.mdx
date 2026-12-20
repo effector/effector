@@ -327,9 +327,7 @@ Adds a file path and variable name of a unit definition to a sid. Useful for deb
 
 ## `transformLegacyDomainMethods` (#configuration-transformLegacyDomainMethods)
 
-Allows disabling transforming Unit creators on [Domain](/en/api/effector/Domain). This option is useful when these transforms interfere with other libraries or your code.
-
-The `effector/babel-plugin` may misidentify calls to unit creators because it is hard to know which variables are indeed Domains. If your project can't run due to this, you can turn these transforms off with this flag and pass `Domain` as an argument to regular unit creators, which is a better and more stable alternative.
+Controls whether the plugin transforms unit creators on a [Domain](/en/api/effector/Domain). The plugin only transforms these calls when it can trace the receiver within the file to a domain creator, for example `const domain = createDomain()`. For domains created in another file or passed as a parameter, use regular unit creators and pass the domain as an argument to get the same metadata.
 
 :::warning
 Disabling this option will prevent units created with `Domain` methods from having a `sid` and other information. If your code relies on these methods, this will cause issues with your existing code.
