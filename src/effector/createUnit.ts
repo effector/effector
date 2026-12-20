@@ -217,7 +217,10 @@ export function createEvent<Payload = any>(
       return contramapped
     },
   })
-  if (config?.domain) {
+  // Effects are built on top of createEvent with `actualOp` set, but they
+  // register themselves through the effect hook in createEffect, so the
+  // event hook must not fire for them as well
+  if (config?.domain && !config.actualOp) {
     config.domain.hooks.event(finalEvent)
   }
   setMeta(finalEvent, 'id', finalEvent.graphite.id)
