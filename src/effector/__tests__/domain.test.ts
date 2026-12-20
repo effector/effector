@@ -329,6 +329,27 @@ describe('pass domain into creator', () => {
 
     expect(fn).toHaveBeenCalledTimes(1)
   })
+  test('createEffect with domain does not trigger onCreateEvent', () => {
+    const onEvent = jest.fn()
+    const onEffect = jest.fn()
+    const domain = createDomain()
+    domain.onCreateEvent(onEvent)
+    domain.onCreateEffect(onEffect)
+
+    const effect = createEffect({domain})
+    const attached = attach({
+      domain,
+      effect() {},
+    })
+
+    expect(onEvent).not.toHaveBeenCalled()
+    expect(argumentHistory(onEffect)).toEqual([effect, attached])
+
+    clearNode(effect)
+    const replay = jest.fn()
+    domain.onCreateEffect(replay)
+    expect(argumentHistory(replay)).toEqual([attached])
+  })
   test('createDomain correctly passed into hook', () => {
     const fn = jest.fn()
     const domain = createDomain()
