@@ -45,9 +45,14 @@ export function fork(
         scope.sidIdMap[getMeta(unit, 'sid')] = (unit as Store<any>).stateRef.id
 
         const serialize = getMeta(unit, 'serialize')
-        if (serialize === 'ignore') {
+        if (serialize) {
           const sid = getMeta(unit, 'sid')
-          scope.sidSerializeSettings.set(sid, {ignore: true})
+          scope.sidSerializeSettings.set(
+            sid,
+            serialize === 'ignore'
+              ? {ignore: true}
+              : {ignore: false, write: serialize.write},
+          )
         }
       })
       scope.fromSerialize =

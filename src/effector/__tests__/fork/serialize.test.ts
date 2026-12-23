@@ -215,6 +215,49 @@ describe('serialize: custom', () => {
 
     expect(parser).toHaveBeenCalledTimes(0)
   })
+
+  describe('fork(values) for unchanged stores', () => {
+    const createMapStore = () =>
+      createStore(new Map<number, number>(), {
+        sid: 'map',
+        serialize: {
+          write: map => [...map.entries()],
+          read: jsonMap => new Map(jsonMap),
+        },
+      })
+    const value = new Map([[1, 2]])
+
+    test('values as tuple list', () => {
+      const $map = createMapStore()
+      const scope = fork({values: [[$map, value]]})
+
+      expect(serialize(scope)).toEqual({map: [[1, 2]]})
+      expect(scope.getState($map)).toBe(value)
+      expect(serialize(scope)).toEqual({map: [[1, 2]]})
+    })
+
+    test('values as Map', () => {
+      const $map = createMapStore()
+      const scope = fork({values: new Map([[$map, value]])})
+
+      expect(serialize(scope)).toEqual({map: [[1, 2]]})
+    })
+
+    test('result can be passed to another scope', () => {
+      const $map = createMapStore()
+      const values = serialize(fork({values: [[$map, value]]}))
+      const clientScope = fork({values: JSON.parse(JSON.stringify(values))})
+
+      expect(clientScope.getState($map)).toEqual(value)
+    })
+
+    test('already serialized values are not written twice', () => {
+      const $map = createMapStore()
+      const scope = fork({values: {map: [[1, 2]]}})
+
+      expect(serialize(scope)).toEqual({map: [[1, 2]]})
+    })
+  })
 })
 
 it('serialize stores in nested domain', () => {
