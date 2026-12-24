@@ -374,12 +374,45 @@ const foo = createInputField('-', {
 
 ## Vite + React (SSR) (#bundlers-ViteReactSSR)
 
-Для использования с `effector/babel-plugin`, необходимо выполнить следующие шаги:
-
-1. Установите пакет `@vitejs/plugin-react`.
-2. `vite.config.js` должен выглядеть следующим образом:
-
 > Примечание: `effector/babel-plugin` не является отдельным пакетом, он входит в состав `effector`
+
+Настройка зависит от версии `@vitejs/plugin-react`. В версии 6 убрали Babel, и опция `babel` игнорируется: сборка проходит без предупреждения, но юниты не получают `sid`.
+
+### `@vitejs/plugin-react` 6 и выше (#bundlers-ViteReactSSR-plugin-react-6)
+
+1. Установите пакеты:
+
+```bash
+npm install --save-dev @vitejs/plugin-react @rolldown/plugin-babel @babel/core@7
+```
+
+2. Добавьте оба плагина в `vite.config.js`:
+
+```js
+// vite.config.js
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+
+export default defineConfig({
+  plugins: [
+    react(),
+    babel({
+      plugins: ["effector/babel-plugin"],
+    }),
+  ],
+});
+```
+
+`@rolldown/plugin-babel` не читает `.babelrc` и `babel.config.js`. Передавайте опции плагина в `vite.config.js`: `plugins: [["effector/babel-plugin", { addLoc: true }]]`.
+
+:::warning{title="Babel 8"}
+Используйте `@babel/core` 7. С Babel 8 плагин из effector 23.5.2 роняет сборку на файлах с вызовами [фабрик](#configuration-factories), например из `patronum`.
+:::
+
+### `@vitejs/plugin-react` 5 и ниже (#bundlers-ViteReactSSR-plugin-react-5)
+
+Передайте плагин в опции `babel`. Версия 5.2.0 работает и с Vite 8.
 
 ```js
 // vite.config.js
