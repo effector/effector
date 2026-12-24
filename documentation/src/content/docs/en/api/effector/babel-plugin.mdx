@@ -422,12 +422,45 @@ const foo = createInputField('-', {
 
 ## Vite + React (SSR) (#bundlers-ViteReactSSR)
 
-To use with `effector/babel-plugin`, you have to following next steps:
-
-1. Install `@vitejs/plugin-react` package.
-2. `vite.config.js` should be follows:
-
 > Note: `effector/babel-plugin` is not a package, it is bundled with `effector`
+
+The setup depends on the version of `@vitejs/plugin-react`. Version 6 removed Babel and ignores the `babel` option: the build passes without a warning, but units get no `sid`.
+
+### `@vitejs/plugin-react` 6 and newer (#bundlers-ViteReactSSR-plugin-react-6)
+
+1. Install the packages:
+
+```bash
+npm install --save-dev @vitejs/plugin-react @rolldown/plugin-babel @babel/core@7
+```
+
+2. Add both plugins to `vite.config.js`:
+
+```js
+// vite.config.js
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+
+export default defineConfig({
+  plugins: [
+    react(),
+    babel({
+      plugins: ["effector/babel-plugin"],
+    }),
+  ],
+});
+```
+
+`@rolldown/plugin-babel` does not read `.babelrc` and `babel.config.js`. Pass the plugin options in `vite.config.js`: `plugins: [["effector/babel-plugin", { addLoc: true }]]`.
+
+:::warning{title="Babel 8"}
+Use `@babel/core` 7. With Babel 8 the plugin from effector 23.5.2 fails the build on files that call [factories](#configuration-factories), for example from `patronum`.
+:::
+
+### `@vitejs/plugin-react` 5 and older (#bundlers-ViteReactSSR-plugin-react-5)
+
+Pass the plugin in the `babel` option. Version 5.2.0 also works with Vite 8.
 
 ```js
 // vite.config.js
