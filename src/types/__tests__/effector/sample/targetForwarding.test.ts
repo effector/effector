@@ -253,3 +253,51 @@ describe('edge case for {} type', () => {
     `)
   })
 })
+
+test('a void target accepts an inline clock array with mixed payloads', () => {
+  const fx = createEffect(async () => 1)
+  const tick = createEvent()
+  const target = createEvent()
+
+  sample({clock: [fx.done, tick], target})
+
+  expect(typecheck).toMatchInlineSnapshot(`
+    "
+    no errors
+    "
+  `)
+})
+
+test('every inline target must accept the mapped clock value', () => {
+  const num = createEvent<number>()
+  const either = createEvent<string | number>()
+
+  //@ts-expect-error
+  sample({clock: num, fn: x => String(x), target: [either, num]})
+
+  expect(typecheck).toMatchInlineSnapshot(`
+    "
+    Type 'string' is not assignable to type 'number'.
+    Type 'EventCallable<number>' is not assignable to type 'Unit<string>'.
+      Types of property '__' are incompatible.
+        Type 'number' is not assignable to type 'string'.
+    "
+  `)
+})
+
+test('a positional callback receives the union of clock payloads', () => {
+  const num = createEvent<number>()
+  const text = createEvent<string>()
+  function check(clock: typeof num | typeof text) {
+    sample(num, clock, (value, tick) => {
+      const payload: number | string = tick
+      return String(payload) + value
+    })
+  }
+
+  expect(typecheck).toMatchInlineSnapshot(`
+    "
+    no errors
+    "
+  `)
+})

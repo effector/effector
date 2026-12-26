@@ -1585,14 +1585,15 @@ export function sample<
   const RawConfig,
   const SourceNoConf,
   const ClockNoConf,
+  // Check positional callbacks against the full payload union.
   const FNSrcNoConf extends (
-    SourceNoConf extends Unit<any> | SourceRecord
+    [SourceNoConf] extends [Unit<any> | SourceRecord]
       ? (src: TypeOfSource<SourceNoConf>) => any
       : never
   ),
   const FNBothNoConf extends (
-    SourceNoConf extends Unit<any> | SourceRecord
-      ? ClockNoConf extends Units
+    [SourceNoConf] extends [Unit<any> | SourceRecord]
+      ? [ClockNoConf] extends [Units]
         ? ((src: TypeOfSource<SourceNoConf>, clk: TypeOfClock<ClockNoConf>) => any)
         : never
       : never
@@ -1662,8 +1663,10 @@ export function sample<
       : never
   ),
 >(...args:
-  SourceNoConf extends Unit<any> | SourceRecord
-    ? ClockNoConf extends Units
+  // Distributing the positional overload checks widens inline clock and target
+  // tuples in the config overload on TypeScript 7.1.
+  [SourceNoConf] extends [Unit<any> | SourceRecord]
+    ? [ClockNoConf] extends [Units]
       ? [any, any, any] extends Args
         // Avoid constructing two overlapping tuple method sets for valid calls.
         // Keep the original intersection on failure to preserve diagnostics.
