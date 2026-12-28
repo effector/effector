@@ -41,7 +41,7 @@ const fxFn = useEvent(/*unit*/ fx)
 ### Пример (#useEvent-unit-usage-example)
 
 ```jsx
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createEvent, createStore, fork } from "effector";
 import { useStore, useEvent, Provider } from "effector-react";
 
@@ -61,11 +61,10 @@ const App = () => {
 
 const scope = fork();
 
-ReactDOM.render(
+createRoot(document.getElementById("root")).render(
   <Provider value={scope}>
     <App />
   </Provider>,
-  document.getElementById("root"),
 );
 ```
 
@@ -96,7 +95,7 @@ const [aFn, bFn] = useEvent(/*list*/ [a, bFx])
 ### Пример (#useEvent-list-usage-example)
 
 ```jsx
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createEvent, createStore, fork } from "effector";
 import { useStore, useEvent, Provider } from "effector-react";
 
@@ -120,11 +119,10 @@ const App = () => {
 
 const scope = fork();
 
-ReactDOM.render(
+createRoot(document.getElementById("root")).render(
   <Provider value={scope}>
     <App />
   </Provider>,
-  document.getElementById("root"),
 );
 ```
 
@@ -155,7 +153,7 @@ const {a: aFn, b: bFn} = useEvent(/*shape*/ {a, b: bFx})
 ### Пример (#useEvent-shape-usage-example)
 
 ```jsx
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createEvent, createStore, fork } from "effector";
 import { useStore, useEvent, Provider } from "effector-react";
 
@@ -179,11 +177,10 @@ const App = () => {
 
 const scope = fork();
 
-ReactDOM.render(
+createRoot(document.getElementById("root")).render(
   <Provider value={scope}>
     <App />
   </Provider>,
-  document.getElementById("root"),
 );
 ```
 

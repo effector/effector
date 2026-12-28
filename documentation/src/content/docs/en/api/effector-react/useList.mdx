@@ -195,7 +195,7 @@ useList(
 #### Basic (#methods-useList-store-config-examples-config)
 
 ```jsx
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createEvent, createStore, restore } from "effector";
 import { useUnit, useList } from "effector-react";
 
@@ -219,7 +219,7 @@ const App = () => {
   });
 };
 
-ReactDOM.render(<App />, document.getElementById("root"));
+createRoot(document.getElementById("root")).render(<App />);
 // => <div> bob is a friend of alice </div>
 
 setTimeout(() => {

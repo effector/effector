@@ -10,7 +10,7 @@ pagefindWeight: 3
 
 ```jsx
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createEffect, createStore, createEvent, sample } from "effector";
 import { useStoreMap } from "effector-react";
 
@@ -64,7 +64,7 @@ formSubmitted.watch((e) => {
   e.preventDefault();
 });
 
-ReactDOM.render(<App />, document.getElementById("root"));
+createRoot(document.getElementById("root")).render(<App />);
 ```
 
 [Try it](https://share.effector.dev/vvDfdTxp)
@@ -157,7 +157,7 @@ This example demonstrates how to manage state by using an uncontrolled form, han
 
 ```jsx
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createEffect, createStore } from "effector";
 import { useUnit } from "effector-react";
 
@@ -203,7 +203,7 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, document.getElementById("root"));
+createRoot(document.getElementById("root")).render(<App />);
 ```
 
 [Try it](https://share.effector.dev/59v6Jtos)
