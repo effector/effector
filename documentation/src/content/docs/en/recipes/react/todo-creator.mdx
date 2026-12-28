@@ -10,7 +10,7 @@ pagefindWeight: 3
 
 ```tsx
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createStore, createEvent, sample } from "effector";
 import { useUnit, useList } from "effector-react";
 
@@ -92,5 +92,5 @@ function App() {
   );
 }
 
-ReactDOM.render(<App />, document.getElementById("root"));
+createRoot(document.getElementById("root")).render(<App />);
 ```

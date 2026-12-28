@@ -21,7 +21,7 @@ Here is an example of `<Provider />` usage.
 ```tsx
 import { createEvent, createStore, fork } from "effector";
 import { useUnit, Provider } from "effector-react";
-import { render } from "react-dom";
+import { createRoot } from "react-dom/client";
 
 const buttonClicked = createEvent();
 const $count = createStore(0);
@@ -43,11 +43,10 @@ const myScope = fork({
   values: [[$count, 42]],
 });
 
-render(
+createRoot(document.getElementById("root")).render(
   <Provider value={myScope}>
     <App />
   </Provider>,
-  document.getElementById("root"),
 );
 ```
 

@@ -50,7 +50,7 @@ useUnit(effect: Effect<Params, Done, any>): (payload: Params) => Promise<Done>;
 ```jsx
 import { createEvent, createStore, fork } from "effector";
 import { useUnit, Provider } from "effector-react";
-import { render } from "react-dom";
+import { createRoot } from "react-dom/client";
 
 const incrementClicked = createEvent();
 const $count = createStore(0);
@@ -70,13 +70,10 @@ const App = () => {
 
 const scope = fork();
 
-render(
-  () => (
-    <Provider value={scope}>
-      <App />
-    </Provider>
-  ),
-  document.getElementById("root"),
+createRoot(document.getElementById("root")).render(
+  <Provider value={scope}>
+    <App />
+  </Provider>,
 );
 ```
 
@@ -154,6 +151,7 @@ useUnit([Store<A>, Event<B>, ... ]): [A, (payload: B) => B, ... ]
 #### Basic (#methods-useUnit-shape-examples-basic)
 
 ```jsx
+import { createRoot } from "react-dom/client";
 import { createStore, createEvent, fork } from "effector";
 import { useUnit, Provider } from "effector-react";
 
@@ -182,12 +180,9 @@ const App = () => {
 
 const scope = fork();
 
-render(
-  () => (
-    <Provider value={scope}>
-      <App />
-    </Provider>
-  ),
-  document.getElementById("root"),
+createRoot(document.getElementById("root")).render(
+  <Provider value={scope}>
+    <App />
+  </Provider>,
 );
 ```

@@ -9,6 +9,7 @@ pagefindWeight: 3
 [Try it](https://share.effector.dev/QTvCCXEg)
 
 ```js
+import { createRoot } from "react-dom/client";
 import { createEvent, createStore, createEffect, restore, combine, sample } from "effector";
 import { useUnit, useList } from "effector-react";
 
@@ -91,5 +92,5 @@ const App = () => {
   );
 };
 
-ReactDOM.render(<App />, document.getElementById("root"));
+createRoot(document.getElementById("root")).render(<App />);
 ```

@@ -37,7 +37,7 @@ createGate(name?: string): Gate<T>
 
 ```jsx
 import React from "react";
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createGate } from "effector-react";
 
 const Gate = createGate("gate with props");
@@ -53,11 +53,15 @@ Gate.state.watch((state) => {
 });
 // => current state {}
 
-ReactDOM.render(<App />, document.getElementById("root"));
+const root = createRoot(document.getElementById("root"));
+
+root.render(<App />);
 // => current state {foo: 'bar'}
 
-ReactDOM.unmountComponentAtNode(document.getElementById("root"));
-// => current state {}
+setTimeout(() => {
+  root.unmount();
+  // => current state {}
+}, 500);
 ```
 
 [Try it](https://share.effector.dev/mMZSQclh)

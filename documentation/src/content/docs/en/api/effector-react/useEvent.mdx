@@ -39,7 +39,7 @@ Useful only if you have server-side rendering or writing tests for React-compone
 #### Basic Usage (#methods-useEvent-unit-examples-basic)
 
 ```jsx
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createEvent, createStore, fork } from "effector";
 import { useStore, useEvent, Provider } from "effector-react";
 
@@ -62,11 +62,10 @@ const App = () => {
 
 const scope = fork();
 
-ReactDOM.render(
+createRoot(document.getElementById("root")).render(
   <Provider value={scope}>
     <App />
   </Provider>,
-  document.getElementById("root"),
 );
 ```
 
@@ -87,7 +86,7 @@ ReactDOM.render(
 #### Object Usage (#methods-useEvent-shape-examples-object)
 
 ```jsx
-import ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 import { createStore, createEvent, fork } from "effector";
 import { useStore, useEvent, Provider } from "effector-react";
 
@@ -116,10 +115,9 @@ const App = () => {
 
 const scope = fork();
 
-ReactDOM.render(
+createRoot(document.getElementById("root")).render(
   <Provider value={scope}>
     <App />
   </Provider>,
-  document.getElementById("root"),
 );
 ```

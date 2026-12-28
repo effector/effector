@@ -38,6 +38,7 @@ Do not modify the `state` value! It is a [derived store](/en/api/effector/Store#
 ### Example (#properties-state-example)
 
 ```tsx
+import { createRoot } from "react-dom/client";
 import { createGate, useGate } from "effector-react";
 
 const Gate = createGate();
@@ -49,7 +50,7 @@ function App() {
   return <div>Example</div>;
 }
 
-ReactDOM.render(<App />, root);
+createRoot(root).render(<App />);
 // => gate state updated { props: "yep" }
 ```
 
@@ -80,6 +81,7 @@ Do not modify the `status` value! It is a [derived store](/en/api/effector/Store
 ### Example (#properties-status-example)
 
 ```tsx
+import { createRoot } from "react-dom/client";
 import { createGate, useGate } from "effector-react";
 
 const Gate = createGate();
@@ -92,6 +94,6 @@ function App() {
   return <div>Example</div>;
 }
 
-ReactDOM.render(<App />, root);
+createRoot(root).render(<App />);
 // => is Gate opened? true
 ```
