@@ -59,6 +59,8 @@ const activeNavigation = markActiveNavigation(`/${slug.replace(/\/$/, "")}`, MOB
     bottom: 0;
     z-index: 1000;
 
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
     will-change: transform, opacity;
     contain: layout style;
     backface-visibility: hidden;
@@ -69,6 +71,8 @@ const activeNavigation = markActiveNavigation(`/${slug.replace(/\/$/, "")}`, MOB
     @apply flex grow flex-col overflow-y-auto py-4;
     font-family: "Lexend Deca", sans-serif;
 
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
     padding-left: max(env(safe-area-inset-left), 1rem);
     padding-right: max(env(safe-area-inset-right), 1rem);
@@ -79,6 +83,7 @@ const activeNavigation = markActiveNavigation(`/${slug.replace(/\/$/, "")}`, MOB
 
     padding-left: max(env(safe-area-inset-left), 1rem);
     padding-right: max(env(safe-area-inset-right), 1rem);
+    padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
 
     box-shadow: 0 -4px 6px -4px rgb(0 0 0 / 0.1);
     background-color: var(--theme-bg-mobile-menu);
