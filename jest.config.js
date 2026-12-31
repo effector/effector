@@ -7,7 +7,7 @@ const watchPathIgnorePatterns = [
   '<rootDir>/dist/',
   '<rootDir>/coverage/',
   '<rootDir>/docs/',
-  '<rootDir>/examples/',
+  '<rootDir>/examples/(?!inspect-graph/)',
   '<rootDir>/node_modules/',
   '<rootDir>/npm/',
   '<rootDir>/recipes/',
@@ -212,7 +212,10 @@ module.exports = {
     default: [
       {
         effector: {
-          testMatch: [`<rootDir>/src/effector/__tests__/**/*.test.ts`],
+          testMatch: [
+            `<rootDir>/src/effector/__tests__/**/*.test.ts`,
+            `<rootDir>/examples/inspect-graph/*.test.js`,
+          ],
           transform,
         },
         babel: {

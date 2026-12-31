@@ -120,6 +120,19 @@ allSettled(someEvent, { scope: myScope, params: 42 });
 // ☝️ traces are provided in backwards order, because we are looking back in time
 ```
 
+### Explore live relationships
+
+The [browser example](https://github.com/effector/effector/tree/master/examples/inspect-graph) shows which events, stores and effects triggered each other.
+Serve the directory with `python3 -m http.server` and open `http://localhost:8000`.
+Click **Increment**, then select a store to see its incoming and outgoing links.
+
+To use the example in your own development build, copy `graph.js`, then call
+`const dispose = mountGraph(container, scope)` and call `dispose()` when you're done.
+Omit `scope` to observe computations outside a fork.
+It records observed triggers, not static dependencies: a `sample` clock may appear
+as a trigger while a store read only as its source does not. The graph keeps unit
+IDs and labels, not payloads or store values.
+
 ## Errors (#inspect-api-errors)
 
 Effector does not allow exceptions in pure functions. In such case, branch computation is stopped and an exception is logged. There is also a special message type in such case:
