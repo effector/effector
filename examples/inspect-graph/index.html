@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Effector · Live relationships</title>
+  <style>
+    body { margin: 3rem auto; max-width: 42rem; padding: 0 1rem; font: 1rem/1.5 system-ui; }
+    button, select { font: inherit; padding: .4rem; max-width: 100%; }
+    select { width: 100%; margin-top: 1rem; }
+    main div { display: flex; flex-wrap: wrap; gap: 1rem; }
+    section { flex: 1 1 16rem; }
+    section button { display: block; margin-bottom: .5rem; width: 100%; overflow-wrap: anywhere; }
+  </style>
+  <h1>Live relationships</h1>
+  <p>Change the counter, then select a unit or follow a link to explore its neighbors.</p>
+  <button id="increment">Increment</button>
+  <button id="reset">Reset</button>
+  <output id="counter"></output>
+  <main></main>
+  <script type="importmap">
+    {
+      "imports": {
+        "effector": "https://cdn.jsdelivr.net/npm/effector@23.5.2/effector.mjs",
+        "effector/effector.mjs": "https://cdn.jsdelivr.net/npm/effector@23.5.2/effector.mjs",
+        "effector/inspect": "https://cdn.jsdelivr.net/npm/effector@23.5.2/inspect.mjs"
+      }
+    }
+  </script>
+  <script type="module">
+    import {createEvent, createStore} from 'effector'
+    import {mountGraph} from './graph.js'
+
+    const increment = createEvent('increment')
+    const reset = createEvent('reset')
+    const $count = createStore(0, {name: '$count'})
+      .on(increment, n => n + 1)
+      .reset(reset)
+    const $double = $count.map(n => n * 2)
+    $double.watch(n => {
+      document.querySelector('#counter').textContent = `Doubled: ${n}`
+    })
+
+    mountGraph(document.querySelector('main'))
+    document.querySelector('#increment').onclick = () => increment()
+    document.querySelector('#reset').onclick = () => reset()
+  </script>
+</html>
